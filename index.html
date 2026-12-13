@@ -132,10 +132,15 @@ body{font-family:'Vazirmatn',sans-serif;background-color:#070b14;color:#f1f5f9;o
 <label class="block text-xs text-slate-300 mb-1.5 font-bold">انتخاب کنسول PS5</label>
 <select id="bookConsoleSelect" onchange="calculateBookingPrice()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-500"></select>
 </div>
-<div>
-<label class="block text-xs text-slate-300 mb-1.5 font-bold">تاریخ رزرو (امروز یا روزهای آینده)</label>
-<input type="date" id="bookDate" onchange="checkSlotAvailability()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-500" />
+<div class="sm:col-span-2">
+  <label class="block text-xs text-slate-300 mb-1.5 font-bold">تاریخ رزرو (شمسی)</label>
+  <div class="grid grid-cols-3 gap-2">
+    <select id="bookJalaliDay" onchange="checkSlotAvailability()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-blue-500"></select>
+    <select id="bookJalaliMonth" onchange="handleJalaliMonthChange()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-blue-500"></select>
+    <select id="bookJalaliYear" onchange="handleJalaliMonthChange()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-blue-500"></select>
+  </div>
 </div>
+
 <div>
 <label class="block text-xs text-slate-300 mb-1.5 font-bold">ساعت شروع سانس</label>
 <select id="bookStartHour" onchange="checkSlotAvailability()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-500"></select>
