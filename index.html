@@ -14,7 +14,7 @@
       min-height: 100vh;
     }
     .neon-card {
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.86);
       border: 1px solid rgba(56, 189, 248, 0.22);
       box-shadow: 0 12px 35px rgba(2, 6, 23, 0.65);
       backdrop-filter: blur(10px);
@@ -47,14 +47,15 @@
         <button id="logoutUserBtn" type="button" onclick="logoutCustomer()" class="hidden rounded-xl border border-rose-500/30 bg-rose-950/40 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-900/50 cursor-pointer">
           خروج از حساب
         </button>
-        <button type="button" onclick="openAdminGate()" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-black text-amber-300 hover:bg-amber-500/25 cursor-pointer">
+        <button id="openAdminBtn" type="button" onclick="openAdminGate()" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-black text-amber-300 hover:bg-amber-500/25 cursor-pointer">
           پیشخوان مدیریت
         </button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl space-y-8 px-4 py-6">
+  <!-- بخش اصلی صفحه مشتریان (وقتی مدیر وارد پنل می‌شود کاملاً مخفی می‌شود) -->
+  <main id="customerMainView" class="mx-auto max-w-7xl space-y-8 px-4 py-6">
 
     <!-- ورود / ثبت حساب کاربری مشتری -->
     <section id="customerAuthSection" class="neon-card rounded-3xl p-5 sm:p-6">
@@ -125,22 +126,22 @@
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-black text-white">وضعیت زنده سیستم‌ها و کنسول‌ها</h2>
-          <p class="text-xs text-slate-400">مشخصات، بازی‌ها، نوع نفر/دسته و گزینه‌های فعال رزرو هر کنسول</p>
+          <h2 class="text-lg font-black text-white">وضعیت زنده میزها و سیستم‌ها</h2>
+          <p class="text-xs text-slate-400">مشخصات، بازی‌ها، نوع نفر/دسته و گزینه‌های فعال رزرو هر سیستم</p>
         </div>
       </div>
-      <div id="liveConsolesGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="liveConsolesGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
     </section>
 
-    <!-- کاتالوگ بازی‌های کلاب -->
+    <!-- کاتالوگ بازی‌های کلاب (نام فارسی | نام کامل انگلیسی | مخفف انگلیسی) -->
     <section class="neon-card rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-lg font-black text-white">بازی‌های موجود در کلاپ</h2>
-          <p class="text-xs text-slate-400">لیست بازی‌ها از بخش مدیریت کاملاً قابل ویرایش است</p>
+          <p class="text-xs text-slate-400">نمایش نام فارسی رایج، نام کامل انگلیسی و مخفف بازی</p>
         </div>
       </div>
-      <div id="gamesCatalogGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+      <div id="gamesCatalogGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- فرم رزرو، اعمال کد تخفیف و پرداخت -->
@@ -188,7 +189,7 @@
 
           <div>
             <label class="mb-1.5 block text-xs font-bold text-slate-300">بازی‌های درخواستی</label>
-            <div id="bookingGamesChecklist" class="grid grid-cols-2 gap-2 sm:grid-cols-3"></div>
+            <div id="bookingGamesChecklist" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
           </div>
 
           <!-- کد تخفیف -->
@@ -251,15 +252,19 @@
         </div>
       </form>
     </section>
-    <!-- پیشخوان مدیریت (پس از ورود مدیر نمایش داده می‌شود) -->
-    <section id="adminPanelSection" class="neon-card hidden rounded-3xl p-5 sm:p-6 space-y-6 border-amber-500/40">
+
+  </main>
+  <!-- پیشخوان مدیریت کاملاً جدا از صفحه اصلی مشتریان -->
+  <section id="adminMainView" class="mx-auto hidden max-w-7xl space-y-6 px-4 py-6">
+    <div class="neon-card rounded-3xl p-5 sm:p-6 space-y-6 border-amber-500/40">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="text-xl font-black text-amber-300">پیشخوان مدیریت کلاب</h2>
-          <p class="text-xs text-slate-400">تمام مشخصات سیستم‌ها، دسته‌ها، بازی‌ها، قیمت‌ها، کدهای تخفیف، رزروها و مشخصات ورود مدیر قابل ویرایش است.</p>
+          <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-black text-amber-300">محیط مجزای مدیریت</span>
+          <h2 class="mt-1 text-xl font-black text-white">پیشخوان مدیریت کلاب</h2>
+          <p class="text-xs text-slate-400">تمام سیستم‌ها، بازی‌ها (نام فارسی / انگلیسی / مخفف)، دسته‌های ۱ تا ۵، قیمت‌ها، کد تخفیف و رمز مدیر قابل ویرایش است.</p>
         </div>
-        <button type="button" onclick="logoutAdmin()" class="rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-2 text-xs font-black text-rose-300 hover:bg-rose-900/60 cursor-pointer">
-          خروج از پیشخوان مدیریت
+        <button type="button" onclick="logoutAdmin()" class="rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-xs font-black text-rose-300 hover:bg-rose-900/70 cursor-pointer">
+          خروج از پیشخوان مدیریت و بازگشت به صفحه مشتری
         </button>
       </div>
 
@@ -273,7 +278,7 @@
           <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div>
               <label class="mb-1 block text-xs font-bold text-slate-300">نام سیستم / میز *</label>
-              <input id="consoleName" type="text" required placeholder="مثلاً PS5 شماره ۱" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+              <input id="consoleName" type="text" required placeholder="مثلاً میز شماره ۱ — PS5" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
             </div>
 
             <div>
@@ -308,8 +313,8 @@
               <input id="consoleSpecs" type="text" placeholder="مثلاً مانیتور 144Hz + هدست + دسته DualSense" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
             </div>
             <div>
-              <label class="mb-1 block text-xs font-bold text-slate-300">بازی‌های مخصوص این سیستم (با کاما جدا کنید)</label>
-              <input id="consoleGamesInput" type="text" placeholder="FC 26, GTA V, Mortal Kombat 1" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+              <label class="mb-1 block text-xs font-bold text-slate-300">بازی‌های نصب‌شده روی این سیستم (با کاما جدا کنید)</label>
+              <input id="consoleGamesInput" type="text" placeholder="GTA V, FC 25, PES 2021, ماینکرفت" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
             </div>
           </div>
 
@@ -348,13 +353,14 @@
         <div id="adminConsolesList" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </div>
 
-      <!-- ۲. مدیریت بازی‌های کلاب -->
+      <!-- ۲. مدیریت بازی‌های کلاب (نام فارسی، نام کامل انگلیسی، مخفف انگلیسی) -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
-        <h3 class="text-base font-black text-white">مدیریت و ویرایش بازی‌ها</h3>
-        <form onsubmit="handleSaveGame(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <h3 class="text-base font-black text-white">مدیریت، افزودن و ویرایش بازی‌ها</h3>
+        <form onsubmit="handleSaveGame(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <input type="hidden" id="editGameId" />
-          <input id="gameTitleInput" type="text" required placeholder="نام بازی (مثلاً FC 26)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
-          <input id="gameGenreInput" type="text" placeholder="سبک یا توضیح (مثلاً ورزشی / دونفره)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+          <input id="gameFaInput" type="text" required placeholder="نام فارسی رایج (مثلاً کشتی کج ۲۰۲۵)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+          <input id="gameEnInput" type="text" dir="ltr" required placeholder="Full English (e.g. WWE 2K25)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+          <input id="gameShortInput" type="text" dir="ltr" required placeholder="مخفف (e.g. WWE 2K25)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
           <div class="flex gap-2">
             <button type="submit" class="flex-1 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-black text-slate-950 hover:bg-emerald-400 cursor-pointer">
               ذخیره بازی
@@ -421,23 +427,22 @@
         <h3 class="text-base font-black text-white">لیست رزروهای مشتریان</h3>
         <div id="adminBookingsList" class="space-y-2"></div>
       </div>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <!-- مودال ورود به پیشخوان مدیریت -->
-  <div id="adminGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+  <div id="adminGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
     <div class="neon-card w-full max-w-md rounded-2xl p-6 space-y-4">
       <h3 class="text-lg font-black text-white">ورود به پیشخوان مدیریت</h3>
       <p class="text-xs text-slate-400">نام کاربری و رمز عبور مدیریت را وارد کنید.</p>
       <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
         <div>
           <label class="mb-1 block text-xs font-bold text-slate-300">نام کاربری</label>
-          <input id="adminUserInput" type="text" dir="ltr" required placeholder="نام کاربری مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+          <input id="adminUserInput" type="text" dir="ltr" autocomplete="off" required placeholder="نام کاربری مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
           <label class="mb-1 block text-xs font-bold text-slate-300">رمز عبور</label>
-          <input id="adminPassInput" type="password" dir="ltr" required placeholder="رمز عبور مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+          <input id="adminPassInput" type="password" dir="ltr" autocomplete="new-password" required placeholder="رمز عبور مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAdminGate()" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
@@ -451,11 +456,26 @@
     </div>
   </div>
 <script>
-  const STORAGE_KEY = 'PS5_CLUB_STATE_V2';
+  const STORAGE_KEY = 'PS5_CLUB_STATE_V3';
   const JALALI_MONTHS = [
     'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
     'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
   ];
+
+  const DEFAULT_GAMES_LIST = [
+    { id: 'g-1', titleFa: 'جی‌تی‌ای وی', titleEn: 'Grand Theft Auto V', shortEn: 'GTA V' },
+    { id: 'g-2', titleFa: 'ماینکرفت', titleEn: 'Minecraft', shortEn: 'MC' },
+    { id: 'g-3', titleFa: 'کشتی کج ۲۰۲۵', titleEn: 'WWE 2K25', shortEn: 'WWE 2K25' },
+    { id: 'g-4', titleFa: 'پی‌ای‌اس ۲۰۲۱', titleEn: 'eFootball PES 2021', shortEn: 'PES 2021' },
+    { id: 'g-5', titleFa: 'اف‌سی ۲۵ (فیفا ۲۵)', titleEn: 'EA Sports FC 25', shortEn: 'FC 25' },
+    { id: 'g-6', titleFa: 'نید فور اسپید پی‌بک', titleEn: 'Need for Speed Payback', shortEn: 'NFS PB' },
+    { id: 'g-7', titleFa: 'مرد عنکبوتی ۲', titleEn: "Marvel's Spider-Man 2", shortEn: 'SM2' },
+    { id: 'g-8', titleFa: 'استرو پلی‌روم', titleEn: "Astro's Playroom", shortEn: 'Astro' },
+    { id: 'g-9', titleFa: 'مورتال کامبت ۱۱ التیمیت', titleEn: 'Mortal Kombat 11 Ultimate', shortEn: 'MK11U' },
+    { id: 'g-10', titleFa: 'کراش ماشینی', titleEn: 'Crash Team Racing Nitro-Fueled', shortEn: 'CTR' }
+  ];
+
+  const DEFAULT_CONSOLE_GAMES_NAMES = DEFAULT_GAMES_LIST.map(g => `${g.titleFa} (${g.shortEn})`);
 
   const DEFAULT_STATE = {
     settings: {
@@ -465,47 +485,31 @@
       adminUsername: '@Mohsen51535759',
       adminPassword: '@Mohsen51535759'
     },
-    adminLoggedIn: false,
     registeredUsers: {},
     activeUserPhone: null,
     consoles: [
       {
         id: 'c-1',
-        name: 'PS5 شماره ۱ (تک‌نفره حرفه‌ای)',
-        hourlyRate: 90000,
-        playerMode: 'مخصوص یک‌نفره',
+        name: 'میز شماره ۱ — PS5',
+        hourlyRate: 100000,
+        playerMode: 'چندحالته (۱ تا ۵ دسته)',
         status: 'free',
-        specs: 'مانیتور 165Hz + هدست گیمینگ + دسته DualSense',
-        games: ['FC 26', 'GTA V', 'Spider-Man 2'],
-        allowedControllers: [1]
+        specs: 'تلویزیون 4K + دسته DualSense + نصب کامل بازی‌ها',
+        games: [...DEFAULT_CONSOLE_GAMES_NAMES],
+        allowedControllers: [1, 2, 3, 4]
       },
       {
         id: 'c-2',
-        name: 'PS5 شماره ۲ (دونفره)',
-        hourlyRate: 110000,
-        playerMode: 'مخصوص دونفره',
-        status: 'free',
-        specs: 'تلویزیون 4K 55 اینچ + ۲ دسته DualSense',
-        games: ['FC 26', 'Mortal Kombat 1', 'Tekken 8'],
-        allowedControllers: [1, 2]
-      },
-      {
-        id: 'c-3',
-        name: 'PS5 شماره ۳ (چندحالته ۱ تا ۵ دسته)',
-        hourlyRate: 130000,
+        name: 'میز شماره ۲ — PS5',
+        hourlyRate: 100000,
         playerMode: 'چندحالته (۱ تا ۵ دسته)',
         status: 'free',
-        specs: 'سالن VIP + نمایشگر بزرگ + تا ۵ دسته',
-        games: ['FC 26', 'Crash Team Racing', 'NBA 2K'],
-        allowedControllers: [1, 2, 3, 4, 5]
+        specs: 'تلویزیون 4K + دسته DualSense + نصب کامل بازی‌ها',
+        games: [...DEFAULT_CONSOLE_GAMES_NAMES],
+        allowedControllers: [1, 2, 3, 4]
       }
     ],
-    games: [
-      { id: 'g-1', title: 'FC 26', genre: 'ورزشی / چندنفره' },
-      { id: 'g-2', title: 'GTA V', genre: 'اکشن / جهان باز' },
-      { id: 'g-3', title: 'Mortal Kombat 1', genre: 'مبارزه‌ای' },
-      { id: 'g-4', title: 'Tekken 8', genre: 'مبارزه‌ای / دونفره' }
-    ],
+    games: structuredClone(DEFAULT_GAMES_LIST),
     promoCodes: [
       { code: 'PS5OFF', type: 'percent', value: 15, active: true },
       { code: 'VIP30', type: 'fixed', value: 30000, active: true }
@@ -514,6 +518,8 @@
   };
 
   let appState = loadState();
+  // وضعیت ورود مدیر فقط در حافظه موقت صفحه است و با خروج یا رفرش همیشه false می‌شود
+  let isAdminAuthenticated = false;
   let pendingOtpData = null;
   let activePromoResult = null;
 
@@ -536,7 +542,9 @@
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    // هرگز وضعیت ورود مدیر در localStorage ذخیره نمی‌شود
+    const { adminLoggedIn, ...cleanState } = appState;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState));
   }
 
   function formatToman(num) {
@@ -571,7 +579,7 @@
     yearEl.innerHTML = [1404, 1405, 1406].map(y => `<option value="${y}" ${y === 1405 ? 'selected' : ''}>${y}</option>`).join('');
   }
 
-  // --- احراز هویت مشتری (کد کاربری اختیاری و خودکار؛ OTP فقط در ثبت اولیه) ---
+  // --- احراز هویت مشتری ---
   function handlePhoneLookup() {
     const phone = normalizePhone(document.getElementById('authPhone').value);
     const hint = document.getElementById('returningUserHint');
@@ -774,13 +782,10 @@
     showToast('رزرو و پرداخت شما در حساب کاربری ثبت شد.', 'success');
   }
 
-  // --- پیشخوان مدیریت ---
+  // --- پیشخوان مدیریت مجزا و نیازمند ورود مجدد پس از خروج ---
   function openAdminGate() {
-    if (appState.adminLoggedIn) {
-      document.getElementById('adminPanelSection').classList.remove('hidden');
-      document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
+    // حتی اگر قبلاً وارد شده باشد و خارج شده باشد، با زدن دکمه همیشه مودال نام کاربری و رمز باز می‌شود
+    isAdminAuthenticated = false;
     document.getElementById('adminUserInput').value = '';
     document.getElementById('adminPassInput').value = '';
     document.getElementById('adminGateModal').classList.remove('hidden');
@@ -798,10 +803,10 @@
     const p = document.getElementById('adminPassInput').value.trim();
 
     if (u === appState.settings.adminUsername && p === appState.settings.adminPassword) {
-      appState.adminLoggedIn = true;
-      saveState();
+      isAdminAuthenticated = true;
       closeAdminGate();
       renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('وارد پیشخوان مدیریت شدید.', 'success');
     } else {
       showToast('نام کاربری یا رمز عبور مدیریت اشتباه است.', 'error');
@@ -809,10 +814,12 @@
   }
 
   function logoutAdmin() {
-    appState.adminLoggedIn = false;
-    saveState();
+    isAdminAuthenticated = false;
+    document.getElementById('adminUserInput').value = '';
+    document.getElementById('adminPassInput').value = '';
     renderAll();
-    showToast('از پیشخوان مدیریت خارج شدید.', 'info');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('از پیشخوان مدیریت خارج شدید؛ برای ورود مجدد نام کاربری و رمز عبور لازم است.', 'info');
   }
 
   function handleSaveConsole(e) {
@@ -881,7 +888,7 @@
   function resetConsoleForm() {
     document.getElementById('editConsoleId').value = '';
     document.getElementById('adminConsoleForm').reset();
-    document.getElementById('consoleHourlyRate').value = 90000;
+    document.getElementById('consoleHourlyRate').value = 100000;
     document.querySelectorAll('input[name="allowedControllerOpt"]').forEach(cb => {
       cb.checked = ['1', '2'].includes(cb.value);
     });
@@ -890,14 +897,15 @@
   function handleSaveGame(e) {
     e.preventDefault();
     const editId = document.getElementById('editGameId').value;
-    const title = document.getElementById('gameTitleInput').value.trim();
-    const genre = document.getElementById('gameGenreInput').value.trim() || 'عمومی';
+    const titleFa = document.getElementById('gameFaInput').value.trim();
+    const titleEn = document.getElementById('gameEnInput').value.trim();
+    const shortEn = document.getElementById('gameShortInput').value.trim();
 
     if (editId) {
-      appState.games = appState.games.map(g => g.id === editId ? { ...g, title, genre } : g);
+      appState.games = appState.games.map(g => g.id === editId ? { ...g, titleFa, titleEn, shortEn } : g);
       showToast('بازی ویرایش شد.', 'success');
     } else {
-      appState.games.push({ id: 'g-' + Date.now(), title, genre });
+      appState.games.push({ id: 'g-' + Date.now(), titleFa, titleEn, shortEn });
       showToast('بازی جدید اضافه شد.', 'success');
     }
 
@@ -910,8 +918,9 @@
     const g = appState.games.find(item => item.id === id);
     if (!g) return;
     document.getElementById('editGameId').value = g.id;
-    document.getElementById('gameTitleInput').value = g.title;
-    document.getElementById('gameGenreInput').value = g.genre;
+    document.getElementById('gameFaInput').value = g.titleFa || '';
+    document.getElementById('gameEnInput').value = g.titleEn || '';
+    document.getElementById('gameShortInput').value = g.shortEn || '';
   }
 
   function deleteGame(id) {
@@ -922,8 +931,9 @@
 
   function resetGameForm() {
     document.getElementById('editGameId').value = '';
-    document.getElementById('gameTitleInput').value = '';
-    document.getElementById('gameGenreInput').value = '';
+    document.getElementById('gameFaInput').value = '';
+    document.getElementById('gameEnInput').value = '';
+    document.getElementById('gameShortInput').value = '';
   }
 
   function handleAddPromo(e) {
@@ -966,18 +976,32 @@
     showToast('تمام تنظیمات کلاب، قیمت و حساب مدیریت ذخیره شد.', 'success');
   }
 
-  // --- رندر رابط کاربری ---
+  // --- رندر رابط کاربری (تفکیک کامل نمای مشتری و نمای مدیریت) ---
   function renderAll() {
     document.getElementById('clubTitleHeader').textContent = appState.settings.clubTitle;
     document.getElementById('pageTitle').textContent = appState.settings.clubTitle;
     document.getElementById('displayCardInfo').textContent = appState.settings.cardInfo;
+
+    const customerView = document.getElementById('customerMainView');
+    const adminView = document.getElementById('adminMainView');
+    const openAdminBtn = document.getElementById('openAdminBtn');
+
+    if (isAdminAuthenticated) {
+      customerView.classList.add('hidden');
+      adminView.classList.remove('hidden');
+      openAdminBtn.classList.add('hidden');
+    } else {
+      customerView.classList.remove('hidden');
+      adminView.classList.add('hidden');
+      openAdminBtn.classList.remove('hidden');
+    }
 
     const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
     const badge = document.getElementById('userBadge');
     const logoutBtn = document.getElementById('logoutUserBtn');
     const dashSection = document.getElementById('customerDashboardSection');
 
-    if (activeUser) {
+    if (activeUser && !isAdminAuthenticated) {
       badge.classList.remove('hidden');
       badge.classList.add('inline-flex');
       badge.textContent = `${activeUser.username} (${activeUser.userCode}) — ${activeUser.phone}`;
@@ -1019,16 +1043,19 @@
           </div>
           <p class="text-xs text-sky-300 font-bold">${c.playerMode || 'چندحالته'} — دسته‌های مجاز: ${allowed}</p>
           <p class="text-xs text-slate-400">${c.specs || 'مشخصات ثبت نشده'}</p>
-          <p class="text-xs text-slate-300">بازی‌ها: ${(c.games || []).join('، ') || 'همه بازی‌ها'}</p>
+          <p class="text-xs text-slate-300 leading-relaxed">بازی‌های نصب‌شده: ${(c.games || []).join('، ') || 'همه بازی‌ها'}</p>
           <div class="pt-1 text-xs font-black text-emerald-400">${formatToman(c.hourlyRate)} / ساعت</div>
         </div>
       `;
     }).join('');
 
     document.getElementById('gamesCatalogGrid').innerHTML = appState.games.map(g => `
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3.5">
-        <div class="text-sm font-black text-white">${g.title}</div>
-        <div class="text-xs text-slate-400 mt-0.5">${g.genre}</div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3.5 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-black text-white">${g.titleFa}</span>
+          <span class="rounded-md bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-300" dir="ltr">${g.shortEn}</span>
+        </div>
+        <div class="text-xs text-slate-400" dir="ltr">${g.titleEn}</div>
       </div>
     `).join('');
 
@@ -1040,16 +1067,17 @@
     }
     onBookingConsoleChange();
 
-    document.getElementById('bookingGamesChecklist').innerHTML = appState.games.map(g => `
-      <label class="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs text-slate-200 cursor-pointer">
-        <input type="checkbox" name="bookingGameOpt" value="${g.title}" class="accent-sky-400" />
-        <span>${g.title}</span>
-      </label>
-    `).join('');
+    document.getElementById('bookingGamesChecklist').innerHTML = appState.games.map(g => {
+      const label = `${g.titleFa} (${g.shortEn})`;
+      return `
+        <label class="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs text-slate-200 cursor-pointer">
+          <input type="checkbox" name="bookingGameOpt" value="${label}" class="accent-sky-400" />
+          <span>${g.titleFa} <span class="text-sky-300 font-mono" dir="ltr">(${g.shortEn})</span></span>
+        </label>
+      `;
+    }).join('');
 
-    const adminPanel = document.getElementById('adminPanelSection');
-    if (appState.adminLoggedIn) {
-      adminPanel.classList.remove('hidden');
+    if (isAdminAuthenticated) {
       document.getElementById('setClubTitle').value = appState.settings.clubTitle;
       document.getElementById('setExtraControllerFee').value = appState.settings.extraControllerFee;
       document.getElementById('setCardInfo').value = appState.settings.cardInfo;
@@ -1063,6 +1091,7 @@
             <span class="text-emerald-400">${formatToman(c.hourlyRate)}</span>
           </div>
           <div class="text-slate-400">${c.playerMode} | دسته‌های فعال: ${(c.allowedControllers || [1]).join('، ')}</div>
+          <div class="text-slate-400">بازی‌ها: ${(c.games || []).join('، ')}</div>
           <div class="flex gap-2 pt-1">
             <button type="button" onclick="editConsole('${c.id}')" class="rounded-lg bg-sky-500/20 px-2.5 py-1 text-sky-300 font-bold cursor-pointer">ویرایش</button>
             <button type="button" onclick="deleteConsole('${c.id}')" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-300 font-bold cursor-pointer">حذف</button>
@@ -1072,8 +1101,11 @@
 
       document.getElementById('adminGamesList').innerHTML = appState.games.map(g => `
         <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs">
-          <div><span class="font-bold text-white">${g.title}</span> <span class="text-slate-400">(${g.genre})</span></div>
-          <div class="flex gap-1.5">
+          <div>
+            <div class="font-bold text-white">${g.titleFa} <span class="text-sky-300 font-mono">(${g.shortEn})</span></div>
+            <div class="text-[11px] text-slate-400" dir="ltr">${g.titleEn}</div>
+          </div>
+          <div class="flex gap-2">
             <button type="button" onclick="editGame('${g.id}')" class="text-sky-300 font-bold cursor-pointer">ویرایش</button>
             <button type="button" onclick="deleteGame('${g.id}')" class="text-rose-300 font-bold cursor-pointer">حذف</button>
           </div>
@@ -1105,8 +1137,6 @@
           </div>
         `).join('')
         : `<div class="text-xs text-slate-400">هنوز رزروی ثبت نشده است.</div>`;
-    } else {
-      adminPanel.classList.add('hidden');
     }
   }
 
