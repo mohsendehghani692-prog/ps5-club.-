@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="pageTitle">کلاپ بازی PS5 — سیستم رزرو و مدیریت</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { font-family: 'Vazirmatn', sans-serif; box-sizing: border-box; }
@@ -296,11 +297,68 @@
         <div>
           <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-black text-amber-300">محیط مجزای مدیریت</span>
           <h2 class="mt-1 text-xl font-black text-white">پیشخوان مدیریت کلاب</h2>
-          <p class="text-xs text-slate-400">تمام بسته‌های تخفیف ویژه، سیستم‌ها، بازی‌ها، دسته‌های ۱ تا ۵، قیمت‌ها، کد تخفیف و رمز مدیر قابل ویرایش است.</p>
+          <p class="text-xs text-slate-400">QR کد و لینک اشتراک‌گذاری، بسته‌های تخفیف ویژه، سیستم‌ها، بازی‌ها، دسته‌های ۱ تا ۵، قیمت‌ها، کد تخفیف و رمز مدیر قابل ویرایش است.</p>
         </div>
         <button type="button" onclick="logoutAdmin()" class="rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-xs font-black text-rose-300 hover:bg-rose-900/70 cursor-pointer">
           خروج از پیشخوان مدیریت و بازگشت به صفحه مشتری
         </button>
+      </div>
+
+      <!-- بخش QR کد واقعی و اشتراک‌گذاری هم‌زمان با لینک وب‌سایت -->
+      <div class="rounded-2xl border border-sky-400/35 bg-slate-950/80 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-sky-300">QR کد واقعی وب‌سایت و اشتراک‌گذاری یک‌جا</h3>
+            <p class="text-xs text-slate-400">QR کد و لینک وب‌سایت در یک کارت قرار دارند و می‌توانید مستقیماً در پیام‌رسان‌ها و اپلیکیشن‌ها به اشتراک بگذارید.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-center">
+          <!-- کارت QR کد + لینک زیر آن -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-slate-800 bg-slate-900/90 p-5 text-center space-y-3">
+            <div id="adminQrCanvas" class="rounded-2xl bg-white p-3.5 shadow-lg inline-flex items-center justify-center"></div>
+            <div class="w-full space-y-1">
+              <div class="text-[11px] font-bold text-slate-400">لینک وب‌سایت:</div>
+              <div id="adminQrLinkText" dir="ltr" class="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 font-mono text-xs text-sky-300 break-all select-all"></div>
+            </div>
+          </div>
+
+          <!-- کنترل لینک و دکمه‌های اشتراک‌گذاری در اپلیکیشن‌های مختلف -->
+          <div class="lg:col-span-7 space-y-4">
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-slate-300">آدرس وب‌سایت برای QR کد و اشتراک‌گذاری</label>
+              <div class="flex flex-wrap gap-2">
+                <input id="qrWebsiteUrlInput" type="url" dir="ltr" class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white" />
+                <button type="button" onclick="updateQrCodeUrl()" class="rounded-xl bg-sky-500 px-4 py-2 text-xs font-black text-slate-950 hover:bg-sky-400 cursor-pointer">
+                  به‌روزرسانی QR
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-slate-300">متن آماده اشتراک‌گذاری (همراه با لینک)</label>
+              <textarea id="shareCaptionText" rows="3" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-slate-200 leading-relaxed"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="shareInApp()" class="ps-gradient rounded-xl px-4 py-2.5 text-xs font-black text-white shadow cursor-pointer">
+                اشتراک‌گذاری در اپلیکیشن‌ها (Share)
+              </button>
+              <a id="shareTelegramBtn" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-black text-white hover:bg-sky-500">
+                ارسال در تلگرام
+              </a>
+              <a id="shareWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black text-white hover:bg-emerald-500">
+                ارسال در واتساپ
+              </a>
+              <button type="button" onclick="copyShareBundle()" class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-2.5 text-xs font-black text-amber-300 hover:bg-amber-500/25 cursor-pointer">
+                کپی متن + لینک
+              </button>
+              <button type="button" onclick="downloadQrImage()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">
+                دانلود تصویر QR
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- ۱. مدیریت و ویرایش بسته‌های تخفیف ویژه -->
@@ -520,7 +578,8 @@
     </div>
   </div>
 <script>
-  const STORAGE_KEY = 'PS5_CLUB_STATE_V4';
+  const STORAGE_KEY = 'PS5_CLUB_STATE_V5';
+  const DEFAULT_WEBSITE_URL = 'https://mohsendehghani692-prog.github.io/ps5-club.-/';
   const JALALI_MONTHS = [
     'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
     'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
@@ -555,6 +614,7 @@
       clubTitle: 'کلاپ گیمینگ PS5',
       extraControllerFee: 25000,
       cardInfo: '6037-9979-0000-1234 — به نام مدیریت کلاب',
+      websiteUrl: DEFAULT_WEBSITE_URL,
       adminUsername: '@Mohsen51535759',
       adminPassword: '@Mohsen51535759'
     },
@@ -655,6 +715,119 @@
     yearEl.innerHTML = [1404, 1405, 1406].map(y => `<option value="${y}" ${y === 1405 ? 'selected' : ''}>${y}</option>`).join('');
   }
 
+  // --- QR کد واقعی و اشتراک‌گذاری هم‌زمان در پنل مدیریت ---
+  function renderAdminQrAndShare() {
+    const qrContainer = document.getElementById('adminQrCanvas');
+    if (!qrContainer) return;
+
+    const url = (appState.settings.websiteUrl || DEFAULT_WEBSITE_URL).trim();
+    const clubName = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
+    const shareBundle = `${clubName}\nرزرو آنلاین و مشاهده میزها و بسته‌های ویژه:\n${url}`;
+
+    qrContainer.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrContainer, {
+        text: url,
+        width: 184,
+        height: 184,
+        colorDark: '#020617',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    document.getElementById('adminQrLinkText').textContent = url;
+    const urlInput = document.getElementById('qrWebsiteUrlInput');
+    if (document.activeElement !== urlInput) {
+      urlInput.value = url;
+    }
+
+    const captionEl = document.getElementById('shareCaptionText');
+    if (document.activeElement !== captionEl) {
+      captionEl.value = shareBundle;
+    }
+
+    const encodedText = encodeURIComponent(shareBundle);
+    document.getElementById('shareTelegramBtn').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(clubName)}`;
+    document.getElementById('shareWhatsAppBtn').href = `https://wa.me/?text=${encodedText}`;
+  }
+
+  function updateQrCodeUrl() {
+    const newUrl = document.getElementById('qrWebsiteUrlInput').value.trim();
+    if (!newUrl) {
+      return showToast('آدرس وب‌سایت را وارد کنید.', 'error');
+    }
+    appState.settings.websiteUrl = newUrl;
+    const clubName = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
+    document.getElementById('shareCaptionText').value = `${clubName}\nرزرو آنلاین و مشاهده میزها و بسته‌های ویژه:\n${newUrl}`;
+    saveState();
+    renderAdminQrAndShare();
+    showToast('QR کد و لینک اشتراک‌گذاری به‌روزرسانی شد.', 'success');
+  }
+
+  function getQrDataUrl() {
+    const canvas = document.querySelector('#adminQrCanvas canvas');
+    if (canvas) return canvas.toDataURL('image/png');
+    const img = document.querySelector('#adminQrCanvas img');
+    return img ? img.src : null;
+  }
+
+  async function shareInApp() {
+    const url = (appState.settings.websiteUrl || DEFAULT_WEBSITE_URL).trim();
+    const title = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
+    const text = document.getElementById('shareCaptionText').value.trim() || `${title}\n${url}`;
+
+    try {
+      const qrDataUrl = getQrDataUrl();
+      if (navigator.share && qrDataUrl) {
+        const res = await fetch(qrDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], 'ps5-club-qr.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title, text, url, files: [file] });
+          return;
+        }
+      }
+      if (navigator.share) {
+        await navigator.share({ title, text, url });
+        return;
+      }
+      await copyShareBundle();
+      showToast('در این مرورگر منوی اشتراک مستقیم باز نشد؛ متن و لینک کپی شد.', 'info');
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        copyShareBundle();
+      }
+    }
+  }
+
+  async function copyShareBundle() {
+    const text = document.getElementById('shareCaptionText').value.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('متن و لینک وب‌سایت کپی شد.', 'success');
+    } catch {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('متن و لینک وب‌سایت کپی شد.', 'success');
+    }
+  }
+
+  function downloadQrImage() {
+    const dataUrl = getQrDataUrl();
+    if (!dataUrl) return showToast('تصویر QR آماده نیست.', 'error');
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = 'ps5-club-qrcode.png';
+    link.click();
+    showToast('تصویر QR کد دانلود شد.', 'success');
+  }
+
   // --- انتخاب و مدیریت بسته‌های تخفیف ویژه ---
   function selectSpecialPackage(pkgId) {
     const pkg = appState.specialPackages.find(p => p.id === pkgId);
@@ -663,7 +836,6 @@
     selectedPackageId = pkg.id;
     document.getElementById('bookingHours').value = pkg.hours;
 
-    // اگر میز فعلی گزینه تعداد دسته بسته را پشتیبانی نکند، اولین میزی که پشتیبانی کند انتخاب می‌شود
     const currentConsoleId = document.getElementById('bookingConsoleSelect').value;
     const currentConsole = appState.consoles.find(c => c.id === currentConsoleId);
     const currentAllowed = currentConsole?.allowedControllers || [1];
@@ -1028,373 +1200,4 @@
   }
 
   function handleSaveConsole(e) {
-    e.preventDefault();
-    const editId = document.getElementById('editConsoleId').value;
-    const name = document.getElementById('consoleName').value.trim();
-    const hourlyRate = Number(document.getElementById('consoleHourlyRate').value || 0);
-    const playerMode = document.getElementById('consolePlayerMode').value;
-    const status = document.getElementById('consoleStatus').value;
-    const specs = document.getElementById('consoleSpecs').value.trim();
-    const games = document.getElementById('consoleGamesInput').value.split(',').map(s => s.trim()).filter(Boolean);
-    const allowedControllers = Array.from(document.querySelectorAll('input[name="allowedControllerOpt"]:checked'))
-      .map(el => parseInt(el.value, 10))
-      .sort((a, b) => a - b);
-
-    const finalAllowed = allowedControllers.length ? allowedControllers : [1];
-
-    if (editId) {
-      appState.consoles = appState.consoles.map(c => c.id === editId
-        ? { ...c, name, hourlyRate, playerMode, status, specs, games, allowedControllers: finalAllowed }
-        : c);
-      showToast('مشخصات سیستم ویرایش شد.', 'success');
-    } else {
-      appState.consoles.push({
-        id: 'c-' + Date.now(),
-        name,
-        hourlyRate,
-        playerMode,
-        status,
-        specs,
-        games,
-        allowedControllers: finalAllowed
-      });
-      showToast('سیستم جدید اضافه شد.', 'success');
-    }
-
-    resetConsoleForm();
-    saveState();
-    renderAll();
-  }
-
-  function editConsole(id) {
-    const c = appState.consoles.find(item => item.id === id);
-    if (!c) return;
-    document.getElementById('editConsoleId').value = c.id;
-    document.getElementById('consoleName').value = c.name;
-    document.getElementById('consoleHourlyRate').value = c.hourlyRate;
-    document.getElementById('consolePlayerMode').value = c.playerMode || 'چندحالته (۱ تا ۵ دسته)';
-    document.getElementById('consoleStatus').value = c.status || 'free';
-    document.getElementById('consoleSpecs').value = c.specs || '';
-    document.getElementById('consoleGamesInput').value = (c.games || []).join(', ');
-
-    const allowed = c.allowedControllers || [1];
-    document.querySelectorAll('input[name="allowedControllerOpt"]').forEach(cb => {
-      cb.checked = allowed.includes(parseInt(cb.value, 10));
-    });
-  }
-
-  function deleteConsole(id) {
-    appState.consoles = appState.consoles.filter(c => c.id !== id);
-    saveState();
-    renderAll();
-    showToast('سیستم حذف شد.', 'info');
-  }
-
-  function resetConsoleForm() {
-    document.getElementById('editConsoleId').value = '';
-    document.getElementById('adminConsoleForm').reset();
-    document.getElementById('consoleHourlyRate').value = 100000;
-    document.querySelectorAll('input[name="allowedControllerOpt"]').forEach(cb => {
-      cb.checked = ['1', '2'].includes(cb.value);
-    });
-  }
-
-  function handleSaveGame(e) {
-    e.preventDefault();
-    const editId = document.getElementById('editGameId').value;
-    const titleFa = document.getElementById('gameFaInput').value.trim();
-    const titleEn = document.getElementById('gameEnInput').value.trim();
-    const shortEn = document.getElementById('gameShortInput').value.trim();
-
-    if (editId) {
-      appState.games = appState.games.map(g => g.id === editId ? { ...g, titleFa, titleEn, shortEn } : g);
-      showToast('بازی ویرایش شد.', 'success');
-    } else {
-      appState.games.push({ id: 'g-' + Date.now(), titleFa, titleEn, shortEn });
-      showToast('بازی جدید اضافه شد.', 'success');
-    }
-
-    resetGameForm();
-    saveState();
-    renderAll();
-  }
-
-  function editGame(id) {
-    const g = appState.games.find(item => item.id === id);
-    if (!g) return;
-    document.getElementById('editGameId').value = g.id;
-    document.getElementById('gameFaInput').value = g.titleFa || '';
-    document.getElementById('gameEnInput').value = g.titleEn || '';
-    document.getElementById('gameShortInput').value = g.shortEn || '';
-  }
-
-  function deleteGame(id) {
-    appState.games = appState.games.filter(g => g.id !== id);
-    saveState();
-    renderAll();
-  }
-
-  function resetGameForm() {
-    document.getElementById('editGameId').value = '';
-    document.getElementById('gameFaInput').value = '';
-    document.getElementById('gameEnInput').value = '';
-    document.getElementById('gameShortInput').value = '';
-  }
-
-  function handleAddPromo(e) {
-    e.preventDefault();
-    const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
-    const type = document.getElementById('newPromoType').value;
-    const value = Number(document.getElementById('newPromoValue').value || 0);
-    if (!code || value <= 0) return;
-
-    appState.promoCodes = appState.promoCodes.filter(p => p.code !== code);
-    appState.promoCodes.push({ code, type, value, active: true });
-    document.getElementById('newPromoCode').value = '';
-    document.getElementById('newPromoValue').value = '';
-    saveState();
-    renderAll();
-    showToast(`کد تخفیف ${code} ثبت شد.`, 'success');
-  }
-
-  function togglePromo(code) {
-    appState.promoCodes = appState.promoCodes.map(p => p.code === code ? { ...p, active: !p.active } : p);
-    saveState();
-    renderAll();
-  }
-
-  function deletePromo(code) {
-    appState.promoCodes = appState.promoCodes.filter(p => p.code !== code);
-    saveState();
-    renderAll();
-  }
-
-  function handleSaveSettings(e) {
-    e.preventDefault();
-    appState.settings.clubTitle = document.getElementById('setClubTitle').value.trim() || 'کلاپ گیمینگ PS5';
-    appState.settings.extraControllerFee = Number(document.getElementById('setExtraControllerFee').value || 0);
-    appState.settings.cardInfo = document.getElementById('setCardInfo').value.trim();
-    appState.settings.adminUsername = document.getElementById('setAdminUsername').value.trim();
-    appState.settings.adminPassword = document.getElementById('setAdminPassword').value.trim();
-    saveState();
-    renderAll();
-    showToast('تمام تنظیمات کلاب، قیمت و حساب مدیریت ذخیره شد.', 'success');
-  }
-
-  // --- رندر رابط کاربری ---
-  function renderAll() {
-    document.getElementById('clubTitleHeader').textContent = appState.settings.clubTitle;
-    document.getElementById('pageTitle').textContent = appState.settings.clubTitle;
-    document.getElementById('displayCardInfo').textContent = appState.settings.cardInfo;
-
-    const customerView = document.getElementById('customerMainView');
-    const adminView = document.getElementById('adminMainView');
-    const openAdminBtn = document.getElementById('openAdminBtn');
-
-    if (isAdminAuthenticated) {
-      customerView.classList.add('hidden');
-      adminView.classList.remove('hidden');
-      openAdminBtn.classList.add('hidden');
-    } else {
-      customerView.classList.remove('hidden');
-      adminView.classList.add('hidden');
-      openAdminBtn.classList.remove('hidden');
-    }
-
-    const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
-    const badge = document.getElementById('userBadge');
-    const logoutBtn = document.getElementById('logoutUserBtn');
-    const dashSection = document.getElementById('customerDashboardSection');
-
-    if (activeUser && !isAdminAuthenticated) {
-      badge.classList.remove('hidden');
-      badge.classList.add('inline-flex');
-      badge.textContent = `${activeUser.username} (${activeUser.userCode}) — ${activeUser.phone}`;
-      logoutBtn.classList.remove('hidden');
-      dashSection.classList.remove('hidden');
-      document.getElementById('profileSummaryText').textContent =
-        `نام کاربری: ${activeUser.username} | کد کاربری: ${activeUser.userCode} | شماره تلفن: ${activeUser.phone}`;
-
-      const myBookings = appState.bookings.filter(b => b.userPhone === activeUser.phone);
-      document.getElementById('userBookingsList').innerHTML = myBookings.length
-        ? myBookings.map(b => `
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs space-y-1.5">
-            <div class="font-black text-white">${b.consoleName} ${b.packageTitle ? `<span class="text-amber-300">(${b.packageTitle})</span>` : ''}</div>
-            <div class="text-slate-400">تاریخ: ${b.dateStr} | ساعت: ${b.startTime} | ${b.hours} ساعت | ${b.controllers} دسته</div>
-            <div class="text-slate-400">بازی‌ها: ${(b.games || []).join('، ') || 'انتخاب نشده'}</div>
-            <div class="font-bold text-emerald-400">پرداختی نهایی: ${formatToman(b.finalTotal)} ${b.promoCode ? `(کد ${b.promoCode})` : ''}</div>
-          </div>
-        `).join('')
-        : `<div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">هنوز رزروی در حساب شما ثبت نشده است.</div>`;
-    } else {
-      badge.classList.add('hidden');
-      logoutBtn.classList.add('hidden');
-      dashSection.classList.add('hidden');
-    }
-
-    // رندر کارت‌های جذاب بسته‌های تخفیف ویژه در پنل مشتری
-    document.getElementById('specialPackagesGrid').innerHTML = appState.specialPackages.map(pkg => {
-      const perHour = pkg.hours > 0 ? Math.round(Number(pkg.price || 0) / Number(pkg.hours)) : 0;
-      const isSelected = selectedPackageId === pkg.id;
-      const personLabel = pkg.controllers === 1 ? 'یک‌نفره (۱ دسته)' : pkg.controllers === 2 ? 'دونفره (۲ دسته)' : `${pkg.controllers} نفره (${pkg.controllers} دسته)`;
-      return `
-        <div class="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition ${isSelected
-          ? 'bg-slate-900 border-2 border-amber-400 shadow-lg shadow-amber-500/20'
-          : 'bg-slate-950/85 border border-amber-400/25 hover:border-amber-400/60'}">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-black text-amber-300">${pkg.badge || 'تخفیف ویژه'}</span>
-              <span class="text-xs font-bold text-sky-300">${personLabel}</span>
-            </div>
-            <h3 class="text-base font-black text-white">${pkg.title}</h3>
-            <p class="text-xs text-slate-400">مدت بازی: <strong class="text-white">${pkg.hours} ساعت</strong> — میانگین هر ساعت فقط <strong class="text-emerald-300">${formatToman(perHour)}</strong></p>
-          </div>
-          <div class="pt-2 border-t border-slate-800/90 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[11px] text-slate-400">قیمت کل بسته</div>
-              <div class="text-base font-black text-amber-300">${formatToman(pkg.price)}</div>
-            </div>
-            <button type="button" onclick="selectSpecialPackage('${pkg.id}')" class="gold-gradient rounded-xl px-3.5 py-2 text-xs font-black text-slate-950 shadow hover:opacity-95 cursor-pointer">
-              ${isSelected ? 'انتخاب‌شده ✓' : 'انتخاب بسته'}
-            </button>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    const statusLabels = {
-      free: '<span class="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300">آزاد و آماده</span>',
-      playing: '<span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-300">در حال بازی</span>',
-      vip: '<span class="rounded-lg bg-purple-500/20 px-2.5 py-1 text-[11px] font-bold text-purple-300">رزرو / VIP</span>'
-    };
-
-    document.getElementById('liveConsolesGrid').innerHTML = appState.consoles.map(c => {
-      const allowed = (c.allowedControllers || [1]).join('، ');
-      return `
-        <div class="neon-card rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-black text-white">${c.name}</h3>
-            ${statusLabels[c.status] || statusLabels.free}
-          </div>
-          <p class="text-xs text-sky-300 font-bold">${c.playerMode || 'چندحالته'} — دسته‌های مجاز: ${allowed}</p>
-          <p class="text-xs text-slate-400">${c.specs || 'مشخصات ثبت نشده'}</p>
-          <p class="text-xs text-slate-300 leading-relaxed">بازی‌های نصب‌شده: ${(c.games || []).join('، ') || 'همه بازی‌ها'}</p>
-          <div class="pt-1 text-xs font-black text-emerald-400">${formatToman(c.hourlyRate)} / ساعت</div>
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById('gamesCatalogGrid').innerHTML = appState.games.map(g => `
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3.5 space-y-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-sm font-black text-white">${g.titleFa}</span>
-          <span class="rounded-md bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-300" dir="ltr">${g.shortEn}</span>
-        </div>
-        <div class="text-xs text-slate-400" dir="ltr">${g.titleEn}</div>
-      </div>
-    `).join('');
-
-    const cSelect = document.getElementById('bookingConsoleSelect');
-    const prevConsole = cSelect.value;
-    cSelect.innerHTML = appState.consoles.map(c => `<option value="${c.id}">${c.name} (${formatToman(c.hourlyRate)}/ساعت)</option>`).join('');
-    if (prevConsole && appState.consoles.some(c => c.id === prevConsole)) {
-      cSelect.value = prevConsole;
-    }
-    onBookingConsoleChange();
-
-    document.getElementById('bookingGamesChecklist').innerHTML = appState.games.map(g => {
-      const label = `${g.titleFa} (${g.shortEn})`;
-      return `
-        <label class="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs text-slate-200 cursor-pointer">
-          <input type="checkbox" name="bookingGameOpt" value="${label}" class="accent-sky-400" />
-          <span>${g.titleFa} <span class="text-sky-300 font-mono" dir="ltr">(${g.shortEn})</span></span>
-        </label>
-      `;
-    }).join('');
-
-    if (isAdminAuthenticated) {
-      document.getElementById('setClubTitle').value = appState.settings.clubTitle;
-      document.getElementById('setExtraControllerFee').value = appState.settings.extraControllerFee;
-      document.getElementById('setCardInfo').value = appState.settings.cardInfo;
-      document.getElementById('setAdminUsername').value = appState.settings.adminUsername;
-      document.getElementById('setAdminPassword').value = appState.settings.adminPassword;
-
-      document.getElementById('adminPackagesList').innerHTML = appState.specialPackages.map(p => `
-        <div class="rounded-xl border border-amber-400/25 bg-slate-900/85 p-3 text-xs space-y-1.5">
-          <div class="flex items-center justify-between font-black text-white">
-            <span>${p.title}</span>
-            <span class="text-amber-300">${formatToman(p.price)}</span>
-          </div>
-          <div class="text-slate-400">${p.hours} ساعت | ${p.controllers} دسته | برچسب: ${p.badge || '-'}</div>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="editPackage('${p.id}')" class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-amber-300 font-bold cursor-pointer">ویرایش</button>
-            <button type="button" onclick="deletePackage('${p.id}')" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-300 font-bold cursor-pointer">حذف</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('adminConsolesList').innerHTML = appState.consoles.map(c => `
-        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs space-y-1.5">
-          <div class="flex items-center justify-between font-black text-white">
-            <span>${c.name}</span>
-            <span class="text-emerald-400">${formatToman(c.hourlyRate)}</span>
-          </div>
-          <div class="text-slate-400">${c.playerMode} | دسته‌های فعال: ${(c.allowedControllers || [1]).join('، ')}</div>
-          <div class="text-slate-400">بازی‌ها: ${(c.games || []).join('، ')}</div>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="editConsole('${c.id}')" class="rounded-lg bg-sky-500/20 px-2.5 py-1 text-sky-300 font-bold cursor-pointer">ویرایش</button>
-            <button type="button" onclick="deleteConsole('${c.id}')" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-300 font-bold cursor-pointer">حذف</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('adminGamesList').innerHTML = appState.games.map(g => `
-        <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs">
-          <div>
-            <div class="font-bold text-white">${g.titleFa} <span class="text-sky-300 font-mono">(${g.shortEn})</span></div>
-            <div class="text-[11px] text-slate-400" dir="ltr">${g.titleEn}</div>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="editGame('${g.id}')" class="text-sky-300 font-bold cursor-pointer">ویرایش</button>
-            <button type="button" onclick="deleteGame('${g.id}')" class="text-rose-300 font-bold cursor-pointer">حذف</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('adminPromoList').innerHTML = appState.promoCodes.map(p => `
-        <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs">
-          <div>
-            <span class="font-mono font-black text-amber-300">${p.code}</span>
-            <span class="text-slate-300"> — ${p.type === 'percent' ? p.value + '%' : formatToman(p.value)}</span>
-            <span class="ml-1 ${p.active ? 'text-emerald-400' : 'text-rose-400'}">(${p.active ? 'فعال' : 'غیرفعال'})</span>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="togglePromo('${p.code}')" class="text-sky-300 font-bold cursor-pointer">تغییر وضعیت</button>
-            <button type="button" onclick="deletePromo('${p.code}')" class="text-rose-300 font-bold cursor-pointer">حذف</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('adminBookingsList').innerHTML = appState.bookings.length
-        ? appState.bookings.map(b => `
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-xs">
-            <div>
-              <span class="font-black text-white">${b.username}</span> (${b.userCode} - ${b.userPhone}) —
-              <span class="text-sky-300">${b.consoleName}</span>
-              ${b.packageTitle ? `<span class="text-amber-300"> [${b.packageTitle}]</span>` : ''}
-              (${b.controllers} دسته، ${b.hours} ساعت، ${b.dateStr} ${b.startTime})
-            </div>
-            <div class="font-black text-emerald-400">مبلغ نهایی: ${formatToman(b.finalTotal)}</div>
-          </div>
-        `).join('')
-        : `<div class="text-xs text-slate-400">هنوز رزروی ثبت نشده است.</div>`;
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    initJalaliSelects();
-    renderAll();
-  });
-</script>
-</body>
-</html>
+    e.prevent
