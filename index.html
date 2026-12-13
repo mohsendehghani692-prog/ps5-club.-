@@ -19,8 +19,16 @@
       box-shadow: 0 12px 35px rgba(2, 6, 23, 0.65);
       backdrop-filter: blur(10px);
     }
+    .promo-showcase {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.92) 45%, rgba(14, 165, 233, 0.16) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 14px 40px rgba(245, 158, 11, 0.14);
+    }
     .ps-gradient {
       background: linear-gradient(135deg, #0070d1 0%, #00b4ff 55%, #6366f1 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #ea580c 100%);
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
@@ -38,7 +46,7 @@
         <div class="ps-gradient flex h-11 w-11 items-center justify-center rounded-2xl font-black text-white shadow-lg">PS5</div>
         <div>
           <h1 id="clubTitleHeader" class="text-base sm:text-lg font-black text-white">کلاپ گیمینگ PS5</h1>
-          <p id="clubSubtitleHeader" class="text-xs text-slate-400">رزرو آنلاین، حساب کاربری، کد تخفیف و پیشخوان مدیریت</p>
+          <p id="clubSubtitleHeader" class="text-xs text-slate-400">رزرو آنلاین، بسته‌های ویژه، حساب کاربری و پیشخوان مدیریت</p>
         </div>
       </div>
 
@@ -122,6 +130,24 @@
         <div id="userBookingsList" class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
+    <!-- ویترین تبلیغاتی و وسوسه‌کننده بسته‌های تخفیف ویژه -->
+    <section class="promo-showcase rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/25 pb-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-black text-amber-300 border border-amber-400/40">
+            <span>پیشنهاد طلایی و به‌صرفه کلاب</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">بسته‌های تخفیف ویژه (صرفه‌جویی بیشتر در ساعت‌های طولانی‌تر)</h2>
+          <p class="text-xs sm:text-sm text-slate-300">هرچه مدت بازی بیشتر باشد، هزینه هر ساعت برای شما به‌صرفه‌تر تمام می‌شود! روی بسته دلخواه بزنید تا مستقیم روی رزرو اعمال شود.</p>
+        </div>
+        <button id="clearSelectedPackageBtn" type="button" onclick="clearSelectedPackage()" class="hidden rounded-xl border border-rose-400/40 bg-rose-950/50 px-3.5 py-2 text-xs font-black text-rose-200 hover:bg-rose-900/60 cursor-pointer">
+          لغو انتخاب بسته ویژه
+        </button>
+      </div>
+
+      <div id="specialPackagesGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
     <!-- وضعیت زنده کنسول‌ها و مشخصات/بازی‌های هر سیستم -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -144,11 +170,16 @@
       <div id="gamesCatalogGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
-    <!-- فرم رزرو، اعمال کد تخفیف و پرداخت -->
+    <!-- فرم رزرو، بسته ویژه، کد تخفیف و پرداخت -->
     <section id="bookingSection" class="neon-card rounded-3xl p-5 sm:p-6 space-y-5">
       <div>
-        <h2 class="text-lg font-black text-white">رزرو سیستم، اعمال کد تخفیف و ثبت پرداخت</h2>
-        <p class="text-xs text-slate-400">ابتدا وارد حساب کاربری خود شوید، سپس سیستم، تعداد دسته‌های فعال همان سیستم، ساعت و کد تخفیف را انتخاب کنید.</p>
+        <h2 class="text-lg font-black text-white">رزرو سیستم، اعمال بسته یا کد تخفیف و ثبت پرداخت</h2>
+        <p class="text-xs text-slate-400">ابتدا وارد حساب کاربری خود شوید، سپس سیستم، بسته ویژه یا تعداد دسته/ساعت و کد تخفیف را انتخاب کنید.</p>
+      </div>
+
+      <div id="selectedPackageBanner" class="hidden rounded-2xl border border-amber-400/50 bg-amber-500/15 px-4 py-3 text-xs font-black text-amber-200 flex flex-wrap items-center justify-between gap-2">
+        <span id="selectedPackageBannerText"></span>
+        <button type="button" onclick="clearSelectedPackage()" class="underline text-amber-300 cursor-pointer">برداشتن بسته</button>
       </div>
 
       <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -162,7 +193,7 @@
 
             <div>
               <label class="mb-1.5 block text-xs font-bold text-slate-300">تعداد دسته‌های فعال این سیستم *</label>
-              <select id="bookingControllersSelect" required onchange="calculateBookingSummary()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white"></select>
+              <select id="bookingControllersSelect" required onchange="handleManualBookingChange()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white"></select>
             </div>
           </div>
 
@@ -183,7 +214,7 @@
 
             <div>
               <label class="mb-1.5 block text-xs font-bold text-slate-300">مدت بازی (ساعت) *</label>
-              <input id="bookingHours" type="number" min="0.5" max="12" step="0.5" value="2" required oninput="calculateBookingSummary()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+              <input id="bookingHours" type="number" min="0.5" max="12" step="0.5" value="2" required oninput="handleManualBookingChange()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
             </div>
           </div>
 
@@ -224,6 +255,10 @@
         <div class="lg:col-span-5">
           <div class="rounded-2xl border border-sky-500/30 bg-slate-950/90 p-5 space-y-3 sticky top-24">
             <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">خلاصه رزرو و مبلغ نهایی</h3>
+            <div class="flex justify-between text-xs text-amber-300 font-bold">
+              <span>بسته ویژه انتخاب‌شده:</span>
+              <span id="sumPackageName">ندارد (محاسبه عادی)</span>
+            </div>
             <div class="flex justify-between text-xs text-slate-300">
               <span>نرخ پایه هر ساعت:</span>
               <span id="sumHourlyRate" class="font-bold">۰ تومان</span>
@@ -233,7 +268,7 @@
               <span id="sumExtraController" class="font-bold">۰ تومان</span>
             </div>
             <div class="flex justify-between text-xs text-slate-300">
-              <span>مبلغ خام رزرو:</span>
+              <span>مبلغ خام رزرو / بسته:</span>
               <span id="sumBaseTotal" class="font-bold">۰ تومان</span>
             </div>
             <div class="flex justify-between text-xs text-emerald-400">
@@ -261,14 +296,43 @@
         <div>
           <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-black text-amber-300">محیط مجزای مدیریت</span>
           <h2 class="mt-1 text-xl font-black text-white">پیشخوان مدیریت کلاب</h2>
-          <p class="text-xs text-slate-400">تمام سیستم‌ها، بازی‌ها (نام فارسی / انگلیسی / مخفف)، دسته‌های ۱ تا ۵، قیمت‌ها، کد تخفیف و رمز مدیر قابل ویرایش است.</p>
+          <p class="text-xs text-slate-400">تمام بسته‌های تخفیف ویژه، سیستم‌ها، بازی‌ها، دسته‌های ۱ تا ۵، قیمت‌ها، کد تخفیف و رمز مدیر قابل ویرایش است.</p>
         </div>
         <button type="button" onclick="logoutAdmin()" class="rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-xs font-black text-rose-300 hover:bg-rose-900/70 cursor-pointer">
           خروج از پیشخوان مدیریت و بازگشت به صفحه مشتری
         </button>
       </div>
 
-      <!-- ۱. افزودن / ویرایش کنسول یا میز و تعیین وضعیت دسته‌های ۱ تا ۵ -->
+      <!-- ۱. مدیریت و ویرایش بسته‌های تخفیف ویژه -->
+      <div class="rounded-2xl border border-amber-400/35 bg-slate-950/75 p-4 sm:p-5 space-y-4">
+        <h3 class="text-base font-black text-amber-300">مدیریت و ویرایش بسته‌های تخفیف ویژه (یک‌نفره و دونفره)</h3>
+
+        <form onsubmit="handleSavePackage(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <input type="hidden" id="editPackageId" />
+          <input id="pkgTitleInput" type="text" required placeholder="عنوان بسته (مثلاً ۳ ساعته یک‌نفره)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white lg:col-span-2" />
+          <select id="pkgControllersInput" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
+            <option value="1">یک‌نفره (۱ دسته)</option>
+            <option value="2">دونفره (۲ دسته)</option>
+            <option value="3">سه‌نفره (۳ دسته)</option>
+            <option value="4">چهارنفره (۴ دسته)</option>
+          </select>
+          <input id="pkgHoursInput" type="number" min="0.5" max="24" step="0.5" required placeholder="ساعت (مثلاً 3)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+          <input id="pkgPriceInput" type="number" min="0" step="1000" required placeholder="قیمت کل بسته (تومان)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+          <input id="pkgBadgeInput" type="text" placeholder="برچسب تبلیغاتی (مثلاً پرفروش)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+          <div class="flex gap-2 sm:col-span-2 lg:col-span-6">
+            <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2 text-xs font-black text-slate-950 hover:bg-amber-400 cursor-pointer">
+              ذخیره بسته ویژه
+            </button>
+            <button type="button" onclick="resetPackageForm()" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+              لغو / فرم جدید
+            </button>
+          </div>
+        </form>
+
+        <div id="adminPackagesList" class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- ۲. افزودن / ویرایش کنسول یا میز و تعیین وضعیت دسته‌های ۱ تا ۵ -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-white">افزودن / ویرایش سیستم (نام، مشخصات، بازی‌ها و دسته‌های ۱ تا ۵)</h3>
 
@@ -283,7 +347,7 @@
 
             <div>
               <label class="mb-1 block text-xs font-bold text-slate-300">نرخ ساعتی پایه (تومان) *</label>
-              <input id="consoleHourlyRate" type="number" min="0" step="1000" required value="90000" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+              <input id="consoleHourlyRate" type="number" min="0" step="1000" required value="100000" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
             </div>
 
             <div>
@@ -329,13 +393,13 @@
                 <input type="checkbox" name="allowedControllerOpt" value="2" checked class="accent-sky-400" /> ۲ دسته
               </label>
               <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" name="allowedControllerOpt" value="3" class="accent-sky-400" /> ۳ دسته
+                <input type="checkbox" name="allowedControllerOpt" value="3" checked class="accent-sky-400" /> ۳ دسته
               </label>
               <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" name="allowedControllerOpt" value="4" class="accent-sky-400" /> ۴ دسته
+                <input type="checkbox" name="allowedControllerOpt" value="4" checked class="accent-sky-400" /> ۴ دسته
               </label>
               <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" name="allowedControllerOpt" value="5" class="accent-sky-400" /> ۵ دسته
+                <input type="checkbox" name="allowedControllerOpt" value="5" checked class="accent-sky-400" /> ۵ دسته
               </label>
             </div>
           </div>
@@ -353,7 +417,7 @@
         <div id="adminConsolesList" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </div>
 
-      <!-- ۲. مدیریت بازی‌های کلاب (نام فارسی، نام کامل انگلیسی، مخفف انگلیسی) -->
+      <!-- ۳. مدیریت بازی‌های کلاب (نام فارسی، نام کامل انگلیسی، مخفف انگلیسی) -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-white">مدیریت، افزودن و ویرایش بازی‌ها</h3>
         <form onsubmit="handleSaveGame(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
@@ -373,7 +437,7 @@
         <div id="adminGamesList" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
 
-      <!-- ۳. مدیریت کدهای تخفیف -->
+      <!-- ۴. مدیریت کدهای تخفیف -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-white">مدیریت کدهای تخفیف</h3>
         <form onsubmit="handleAddPromo(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
@@ -390,7 +454,7 @@
         <div id="adminPromoList" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
 
-      <!-- ۴. تنظیمات کلاب، محاسبه قیمت و تغییر نام کاربری / رمز عبور مدیر -->
+      <!-- ۵. تنظیمات کلاب، محاسبه قیمت و تغییر نام کاربری / رمز عبور مدیر -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-white">تنظیمات کلاب، قیمت‌گذاری و حساب مدیریت</h3>
         <form onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -422,7 +486,7 @@
         </form>
       </div>
 
-      <!-- ۵. لیست رزروهای ثبت‌شده -->
+      <!-- ۶. لیست رزروهای ثبت‌شده -->
       <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-3">
         <h3 class="text-base font-black text-white">لیست رزروهای مشتریان</h3>
         <div id="adminBookingsList" class="space-y-2"></div>
@@ -456,7 +520,7 @@
     </div>
   </div>
 <script>
-  const STORAGE_KEY = 'PS5_CLUB_STATE_V3';
+  const STORAGE_KEY = 'PS5_CLUB_STATE_V4';
   const JALALI_MONTHS = [
     'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
     'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
@@ -477,6 +541,15 @@
 
   const DEFAULT_CONSOLE_GAMES_NAMES = DEFAULT_GAMES_LIST.map(g => `${g.titleFa} (${g.shortEn})`);
 
+  const DEFAULT_SPECIAL_PACKAGES = [
+    { id: 'pkg-1', title: 'بسته ۲ ساعته یک‌نفره', controllers: 1, hours: 2, price: 250000, badge: 'اقتصادی یک‌نفره' },
+    { id: 'pkg-2', title: 'بسته ۳ ساعته یک‌نفره', controllers: 1, hours: 3, price: 350000, badge: 'محبوب گیمرها' },
+    { id: 'pkg-3', title: 'بسته ۵ ساعته یک‌نفره', controllers: 1, hours: 5, price: 520000, badge: 'بیشترین صرفه‌جویی' },
+    { id: 'pkg-4', title: 'بسته ۲ ساعته دونفره', controllers: 2, hours: 2, price: 370000, badge: 'شروع دونفره' },
+    { id: 'pkg-5', title: 'بسته ۳ ساعته دونفره', controllers: 2, hours: 3, price: 530000, badge: 'پیشنهاد ویژه زوج/دوستان' },
+    { id: 'pkg-6', title: 'بسته ۵ ساعته دونفره', controllers: 2, hours: 5, price: 720000, badge: 'پکیج VIP دونفره' }
+  ];
+
   const DEFAULT_STATE = {
     settings: {
       clubTitle: 'کلاپ گیمینگ PS5',
@@ -487,6 +560,7 @@
     },
     registeredUsers: {},
     activeUserPhone: null,
+    specialPackages: structuredClone(DEFAULT_SPECIAL_PACKAGES),
     consoles: [
       {
         id: 'c-1',
@@ -518,10 +592,10 @@
   };
 
   let appState = loadState();
-  // وضعیت ورود مدیر فقط در حافظه موقت صفحه است و با خروج یا رفرش همیشه false می‌شود
   let isAdminAuthenticated = false;
   let pendingOtpData = null;
   let activePromoResult = null;
+  let selectedPackageId = null;
 
   function loadState() {
     try {
@@ -534,7 +608,10 @@
         settings: {
           ...structuredClone(DEFAULT_STATE.settings),
           ...(parsed.settings || {})
-        }
+        },
+        specialPackages: Array.isArray(parsed.specialPackages) && parsed.specialPackages.length
+          ? parsed.specialPackages
+          : structuredClone(DEFAULT_SPECIAL_PACKAGES)
       };
     } catch {
       return structuredClone(DEFAULT_STATE);
@@ -542,7 +619,6 @@
   }
 
   function saveState() {
-    // هرگز وضعیت ورود مدیر در localStorage ذخیره نمی‌شود
     const { adminLoggedIn, ...cleanState } = appState;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState));
   }
@@ -577,6 +653,49 @@
     dayEl.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
     monthEl.innerHTML = JALALI_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
     yearEl.innerHTML = [1404, 1405, 1406].map(y => `<option value="${y}" ${y === 1405 ? 'selected' : ''}>${y}</option>`).join('');
+  }
+
+  // --- انتخاب و مدیریت بسته‌های تخفیف ویژه ---
+  function selectSpecialPackage(pkgId) {
+    const pkg = appState.specialPackages.find(p => p.id === pkgId);
+    if (!pkg) return;
+
+    selectedPackageId = pkg.id;
+    document.getElementById('bookingHours').value = pkg.hours;
+
+    // اگر میز فعلی گزینه تعداد دسته بسته را پشتیبانی نکند، اولین میزی که پشتیبانی کند انتخاب می‌شود
+    const currentConsoleId = document.getElementById('bookingConsoleSelect').value;
+    const currentConsole = appState.consoles.find(c => c.id === currentConsoleId);
+    const currentAllowed = currentConsole?.allowedControllers || [1];
+
+    if (!currentAllowed.includes(Number(pkg.controllers))) {
+      const compatible = appState.consoles.find(c => (c.allowedControllers || [1]).includes(Number(pkg.controllers)));
+      if (compatible) {
+        document.getElementById('bookingConsoleSelect').value = compatible.id;
+      }
+    }
+
+    onBookingConsoleChange(Number(pkg.controllers));
+    document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
+    showToast(`«${pkg.title}» روی رزرو اعمال شد.`, 'success');
+  }
+
+  function clearSelectedPackage() {
+    selectedPackageId = null;
+    calculateBookingSummary();
+    showToast('بسته ویژه برداشته شد؛ محاسبه عادی فعال است.', 'info');
+  }
+
+  function handleManualBookingChange() {
+    if (selectedPackageId) {
+      const pkg = appState.specialPackages.find(p => p.id === selectedPackageId);
+      const hoursVal = parseFloat(document.getElementById('bookingHours').value || '0');
+      const ctrlVal = parseInt(document.getElementById('bookingControllersSelect').value || '1', 10);
+      if (!pkg || hoursVal !== Number(pkg.hours) || ctrlVal !== Number(pkg.controllers)) {
+        selectedPackageId = null;
+      }
+    }
+    calculateBookingSummary();
   }
 
   // --- احراز هویت مشتری ---
@@ -665,7 +784,7 @@
   }
 
   // --- رزرو و کد تخفیف ---
-  function onBookingConsoleChange() {
+  function onBookingConsoleChange(preferredControllers = null) {
     const consoleId = document.getElementById('bookingConsoleSelect').value;
     const c = appState.consoles.find(item => item.id === consoleId);
     const ctrlSelect = document.getElementById('bookingControllersSelect');
@@ -679,7 +798,11 @@
       .map(n => `<option value="${n}">${n} دسته</option>`)
       .join('');
 
-    calculateBookingSummary();
+    if (preferredControllers && allowed.includes(preferredControllers)) {
+      ctrlSelect.value = String(preferredControllers);
+    }
+
+    handleManualBookingChange();
   }
 
   function applyPromoToBooking() {
@@ -722,7 +845,11 @@
     const extraFeePerController = Number(appState.settings.extraControllerFee || 0);
     const extraControllersCount = Math.max(0, controllers - 1);
     const extraTotal = extraControllersCount * extraFeePerController * hours;
-    const baseTotal = Math.round(hourlyRate * hours + extraTotal);
+
+    const pkg = selectedPackageId ? appState.specialPackages.find(p => p.id === selectedPackageId) : null;
+    const baseTotal = pkg
+      ? Number(pkg.price || 0)
+      : Math.round(hourlyRate * hours + extraTotal);
 
     let discount = 0;
     if (activePromoResult) {
@@ -734,13 +861,30 @@
 
     const finalTotal = Math.max(0, baseTotal - discount);
 
+    const banner = document.getElementById('selectedPackageBanner');
+    const clearPkgBtn = document.getElementById('clearSelectedPackageBtn');
+    if (pkg) {
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearPkgBtn.classList.remove('hidden');
+      document.getElementById('selectedPackageBannerText').textContent =
+        `بسته ویژه فعال: ${pkg.title} (${pkg.hours} ساعت، ${pkg.controllers} دسته) — نرخ ویژه: ${formatToman(pkg.price)}`;
+      document.getElementById('sumPackageName').textContent = pkg.title;
+      document.getElementById('sumExtraController').textContent = 'شامل بسته ویژه';
+    } else {
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+      clearPkgBtn.classList.add('hidden');
+      document.getElementById('sumPackageName').textContent = 'ندارد (محاسبه عادی)';
+      document.getElementById('sumExtraController').textContent = formatToman(extraTotal);
+    }
+
     document.getElementById('sumHourlyRate').textContent = formatToman(hourlyRate);
-    document.getElementById('sumExtraController').textContent = formatToman(extraTotal);
     document.getElementById('sumBaseTotal').textContent = formatToman(baseTotal);
     document.getElementById('sumDiscount').textContent = formatToman(discount);
     document.getElementById('sumFinalTotal').textContent = formatToman(finalTotal);
 
-    return { c, controllers, hours, baseTotal, discount, finalTotal };
+    return { c, pkg, controllers, hours, baseTotal, discount, finalTotal };
   }
 
   function handleBookingSubmit(e) {
@@ -750,7 +894,7 @@
       return showToast('ابتدا وارد حساب کاربری خود شوید.', 'error');
     }
 
-    const { c, controllers, hours, baseTotal, discount, finalTotal } = calculateBookingSummary();
+    const { c, pkg, controllers, hours, baseTotal, discount, finalTotal } = calculateBookingSummary();
     if (!c) return showToast('سیستمی انتخاب نشده است.', 'error');
 
     const selectedGames = Array.from(document.querySelectorAll('input[name="bookingGameOpt"]:checked')).map(el => el.value);
@@ -764,6 +908,7 @@
       userCode: activeUser.userCode,
       consoleId: c.id,
       consoleName: c.name,
+      packageTitle: pkg ? pkg.title : null,
       controllers,
       hours,
       dateStr,
@@ -776,6 +921,7 @@
       createdAt: new Date().toLocaleString('fa-IR')
     });
 
+    selectedPackageId = null;
     clearPromoCode();
     saveState();
     renderAll();
@@ -784,7 +930,6 @@
 
   // --- پیشخوان مدیریت مجزا و نیازمند ورود مجدد پس از خروج ---
   function openAdminGate() {
-    // حتی اگر قبلاً وارد شده باشد و خارج شده باشد، با زدن دکمه همیشه مودال نام کاربری و رمز باز می‌شود
     isAdminAuthenticated = false;
     document.getElementById('adminUserInput').value = '';
     document.getElementById('adminPassInput').value = '';
@@ -820,6 +965,66 @@
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     showToast('از پیشخوان مدیریت خارج شدید؛ برای ورود مجدد نام کاربری و رمز عبور لازم است.', 'info');
+  }
+
+  // --- ویرایش، افزودن و حذف بسته‌های ویژه در مدیریت ---
+  function handleSavePackage(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editPackageId').value;
+    const title = document.getElementById('pkgTitleInput').value.trim();
+    const controllers = parseInt(document.getElementById('pkgControllersInput').value || '1', 10);
+    const hours = parseFloat(document.getElementById('pkgHoursInput').value || '1');
+    const price = Number(document.getElementById('pkgPriceInput').value || 0);
+    const badge = document.getElementById('pkgBadgeInput').value.trim() || 'پیشنهاد ویژه';
+
+    if (editId) {
+      appState.specialPackages = appState.specialPackages.map(p =>
+        p.id === editId ? { ...p, title, controllers, hours, price, badge } : p
+      );
+      showToast('بسته تخفیف ویژه ویرایش شد.', 'success');
+    } else {
+      appState.specialPackages.push({
+        id: 'pkg-' + Date.now(),
+        title,
+        controllers,
+        hours,
+        price,
+        badge
+      });
+      showToast('بسته تخفیف ویژه جدید اضافه شد.', 'success');
+    }
+
+    resetPackageForm();
+    saveState();
+    renderAll();
+  }
+
+  function editPackage(id) {
+    const p = appState.specialPackages.find(item => item.id === id);
+    if (!p) return;
+    document.getElementById('editPackageId').value = p.id;
+    document.getElementById('pkgTitleInput').value = p.title;
+    document.getElementById('pkgControllersInput').value = String(p.controllers);
+    document.getElementById('pkgHoursInput').value = p.hours;
+    document.getElementById('pkgPriceInput').value = p.price;
+    document.getElementById('pkgBadgeInput').value = p.badge || '';
+  }
+
+  function deletePackage(id) {
+    if (selectedPackageId === id) selectedPackageId = null;
+    appState.specialPackages = appState.specialPackages.filter(p => p.id !== id);
+    saveState();
+    renderAll();
+    showToast('بسته تخفیف ویژه حذف شد.', 'info');
+  }
+
+  function resetPackageForm() {
+    document.getElementById('editPackageId').value = '';
+    document.getElementById('pkgTitleInput').value = '';
+    document.getElementById('pkgControllersInput').value = '1';
+    document.getElementById('pkgHoursInput').value = '';
+    document.getElementById('pkgPriceInput').value = '';
+    document.getElementById('pkgBadgeInput').value = '';
   }
 
   function handleSaveConsole(e) {
@@ -976,7 +1181,7 @@
     showToast('تمام تنظیمات کلاب، قیمت و حساب مدیریت ذخیره شد.', 'success');
   }
 
-  // --- رندر رابط کاربری (تفکیک کامل نمای مشتری و نمای مدیریت) ---
+  // --- رندر رابط کاربری ---
   function renderAll() {
     document.getElementById('clubTitleHeader').textContent = appState.settings.clubTitle;
     document.getElementById('pageTitle').textContent = appState.settings.clubTitle;
@@ -1014,7 +1219,7 @@
       document.getElementById('userBookingsList').innerHTML = myBookings.length
         ? myBookings.map(b => `
           <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs space-y-1.5">
-            <div class="font-black text-white">${b.consoleName}</div>
+            <div class="font-black text-white">${b.consoleName} ${b.packageTitle ? `<span class="text-amber-300">(${b.packageTitle})</span>` : ''}</div>
             <div class="text-slate-400">تاریخ: ${b.dateStr} | ساعت: ${b.startTime} | ${b.hours} ساعت | ${b.controllers} دسته</div>
             <div class="text-slate-400">بازی‌ها: ${(b.games || []).join('، ') || 'انتخاب نشده'}</div>
             <div class="font-bold text-emerald-400">پرداختی نهایی: ${formatToman(b.finalTotal)} ${b.promoCode ? `(کد ${b.promoCode})` : ''}</div>
@@ -1026,6 +1231,36 @@
       logoutBtn.classList.add('hidden');
       dashSection.classList.add('hidden');
     }
+
+    // رندر کارت‌های جذاب بسته‌های تخفیف ویژه در پنل مشتری
+    document.getElementById('specialPackagesGrid').innerHTML = appState.specialPackages.map(pkg => {
+      const perHour = pkg.hours > 0 ? Math.round(Number(pkg.price || 0) / Number(pkg.hours)) : 0;
+      const isSelected = selectedPackageId === pkg.id;
+      const personLabel = pkg.controllers === 1 ? 'یک‌نفره (۱ دسته)' : pkg.controllers === 2 ? 'دونفره (۲ دسته)' : `${pkg.controllers} نفره (${pkg.controllers} دسته)`;
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition ${isSelected
+          ? 'bg-slate-900 border-2 border-amber-400 shadow-lg shadow-amber-500/20'
+          : 'bg-slate-950/85 border border-amber-400/25 hover:border-amber-400/60'}">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-black text-amber-300">${pkg.badge || 'تخفیف ویژه'}</span>
+              <span class="text-xs font-bold text-sky-300">${personLabel}</span>
+            </div>
+            <h3 class="text-base font-black text-white">${pkg.title}</h3>
+            <p class="text-xs text-slate-400">مدت بازی: <strong class="text-white">${pkg.hours} ساعت</strong> — میانگین هر ساعت فقط <strong class="text-emerald-300">${formatToman(perHour)}</strong></p>
+          </div>
+          <div class="pt-2 border-t border-slate-800/90 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-slate-400">قیمت کل بسته</div>
+              <div class="text-base font-black text-amber-300">${formatToman(pkg.price)}</div>
+            </div>
+            <button type="button" onclick="selectSpecialPackage('${pkg.id}')" class="gold-gradient rounded-xl px-3.5 py-2 text-xs font-black text-slate-950 shadow hover:opacity-95 cursor-pointer">
+              ${isSelected ? 'انتخاب‌شده ✓' : 'انتخاب بسته'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
 
     const statusLabels = {
       free: '<span class="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300">آزاد و آماده</span>',
@@ -1084,6 +1319,20 @@
       document.getElementById('setAdminUsername').value = appState.settings.adminUsername;
       document.getElementById('setAdminPassword').value = appState.settings.adminPassword;
 
+      document.getElementById('adminPackagesList').innerHTML = appState.specialPackages.map(p => `
+        <div class="rounded-xl border border-amber-400/25 bg-slate-900/85 p-3 text-xs space-y-1.5">
+          <div class="flex items-center justify-between font-black text-white">
+            <span>${p.title}</span>
+            <span class="text-amber-300">${formatToman(p.price)}</span>
+          </div>
+          <div class="text-slate-400">${p.hours} ساعت | ${p.controllers} دسته | برچسب: ${p.badge || '-'}</div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="editPackage('${p.id}')" class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-amber-300 font-bold cursor-pointer">ویرایش</button>
+            <button type="button" onclick="deletePackage('${p.id}')" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-300 font-bold cursor-pointer">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
       document.getElementById('adminConsolesList').innerHTML = appState.consoles.map(c => `
         <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs space-y-1.5">
           <div class="flex items-center justify-between font-black text-white">
@@ -1131,7 +1380,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-xs">
             <div>
               <span class="font-black text-white">${b.username}</span> (${b.userCode} - ${b.userPhone}) —
-              <span class="text-sky-300">${b.consoleName}</span> (${b.controllers} دسته، ${b.hours} ساعت، ${b.dateStr} ${b.startTime})
+              <span class="text-sky-300">${b.consoleName}</span>
+              ${b.packageTitle ? `<span class="text-amber-300"> [${b.packageTitle}]</span>` : ''}
+              (${b.controllers} دسته، ${b.hours} ساعت، ${b.dateStr} ${b.startTime})
             </div>
             <div class="font-black text-emerald-400">مبلغ نهایی: ${formatToman(b.finalTotal)}</div>
           </div>
