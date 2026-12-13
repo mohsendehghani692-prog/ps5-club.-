@@ -56,11 +56,11 @@
 
   <main class="mx-auto max-w-7xl space-y-8 px-4 py-6">
 
-    <!-- ورود / ثبت‌نام مشتری (اجباری با شماره تلفن + نام کاربری + کد کاربری + تایید اولیه OTP) -->
+    <!-- ورود / ثبت حساب کاربری مشتری -->
     <section id="customerAuthSection" class="neon-card rounded-3xl p-5 sm:p-6">
       <div class="mb-4">
         <h2 class="text-lg font-black text-white">ورود / ثبت حساب کاربری مشتری</h2>
-        <p class="text-xs text-slate-400">ورود پیش‌فرض حذف شده است؛ شماره تلفن، نام کاربری و کد کاربری را وارد کنید. تایید کد فقط در ثبت اولیه شماره انجام می‌شود.</p>
+        <p class="text-xs text-slate-400">شماره تلفن و نام کاربری را وارد کنید؛ کد کاربری اختیاری است و تایید کد فقط در ثبت اولیه شماره انجام می‌شود.</p>
       </div>
 
       <form id="authStep1Form" onsubmit="handleStartCustomerAuth(event)" class="grid grid-cols-1 gap-4 md:grid-cols-4">
@@ -74,8 +74,8 @@
           <input id="authUsername" type="text" required placeholder="نام کاربری مشتری" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1.5 block text-xs font-bold text-slate-300">کد کاربری *</label>
-          <input id="authUserCode" type="text" dir="ltr" required placeholder="مثلاً C-101" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
+          <label class="mb-1.5 block text-xs font-bold text-slate-300">کد کاربری (اختیاری)</label>
+          <input id="authUserCode" type="text" dir="ltr" placeholder="مثلاً 101 (خالی = خودکار)" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
         </div>
         <div class="flex items-end">
           <button type="submit" class="ps-gradient w-full rounded-xl px-4 py-2.5 text-sm font-black text-white shadow-lg hover:opacity-95 cursor-pointer">
@@ -182,7 +182,7 @@
 
             <div>
               <label class="mb-1.5 block text-xs font-bold text-slate-300">مدت بازی (ساعت) *</label>
-              <input id="bookingHours" type="number" min="1" max="12" step="0.5" value="2" required oninput="calculateBookingSummary()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+              <input id="bookingHours" type="number" min="0.5" max="12" step="0.5" value="2" required oninput="calculateBookingSummary()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
             </div>
           </div>
 
@@ -195,7 +195,7 @@
           <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
             <label class="block text-xs font-bold text-amber-300">کد تخفیف (درصدی یا مبلغ ثابت)</label>
             <div class="flex flex-wrap gap-2">
-              <input id="promoCodeInput" type="text" dir="ltr" placeholder="مثلاً PS5OFF یا VIP50" class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm uppercase text-white" />
+              <input id="promoCodeInput" type="text" dir="ltr" placeholder="مثلاً PS5OFF یا VIP30" class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm uppercase text-white" />
               <button type="button" onclick="applyPromoToBooking()" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-slate-950 hover:bg-amber-400 cursor-pointer">
                 اعمال کد تخفیف
               </button>
@@ -425,7 +425,7 @@
 
   </main>
 
-  <!-- مودال ورود به پیشخوان مدیریت (نام کاربری + رمز عبور بدون نمایش رمز پیش‌فرض) -->
+  <!-- مودال ورود به پیشخوان مدیریت -->
   <div id="adminGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="neon-card w-full max-w-md rounded-2xl p-6 space-y-4">
       <h3 class="text-lg font-black text-white">ورود به پیشخوان مدیریت</h3>
@@ -466,7 +466,7 @@
       adminPassword: '@Mohsen51535759'
     },
     adminLoggedIn: false,
-    registeredUsers: {}, // { [phone]: { phone, username, userCode, verified: true, createdAt } }
+    registeredUsers: {},
     activeUserPhone: null,
     consoles: [
       {
@@ -571,7 +571,7 @@
     yearEl.innerHTML = [1404, 1405, 1406].map(y => `<option value="${y}" ${y === 1405 ? 'selected' : ''}>${y}</option>`).join('');
   }
 
-  // --- احراز هویت مشتری (ورود مستقیم برای شماره‌های تاییدشده قبلی، OTP فقط در ثبت اولیه) ---
+  // --- احراز هویت مشتری (کد کاربری اختیاری و خودکار؛ OTP فقط در ثبت اولیه) ---
   function handlePhoneLookup() {
     const phone = normalizePhone(document.getElementById('authPhone').value);
     const hint = document.getElementById('returningUserHint');
@@ -593,16 +593,18 @@
     e.preventDefault();
     const phone = normalizePhone(document.getElementById('authPhone').value);
     const username = document.getElementById('authUsername').value.trim();
-    const userCode = document.getElementById('authUserCode').value.trim();
+    const rawUserCode = document.getElementById('authUserCode').value.trim();
 
     if (!/^09\d{9}$/.test(phone)) {
       return showToast('شماره تلفن ۱۱ رقمی معتبر (مثل 09123456789) وارد کنید.', 'error');
     }
-    if (!username || !userCode) {
-      return showToast('نام کاربری و کد کاربری الزامی است.', 'error');
+    if (!username) {
+      return showToast('نام کاربری الزامی است.', 'error');
     }
 
     const existing = appState.registeredUsers?.[phone];
+    const userCode = rawUserCode || existing?.userCode || ('C-' + phone.slice(-4));
+
     if (existing && existing.verified) {
       appState.registeredUsers[phone] = { ...existing, username, userCode };
       appState.activeUserPhone = phone;
@@ -970,7 +972,6 @@
     document.getElementById('pageTitle').textContent = appState.settings.clubTitle;
     document.getElementById('displayCardInfo').textContent = appState.settings.cardInfo;
 
-    // وضعیت حساب مشتری
     const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
     const badge = document.getElementById('userBadge');
     const logoutBtn = document.getElementById('logoutUserBtn');
@@ -1002,7 +1003,6 @@
       dashSection.classList.add('hidden');
     }
 
-    // کارت‌های زنده کنسول‌ها
     const statusLabels = {
       free: '<span class="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300">آزاد و آماده</span>',
       playing: '<span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-300">در حال بازی</span>',
@@ -1025,7 +1025,6 @@
       `;
     }).join('');
 
-    // کاتالوگ بازی‌ها
     document.getElementById('gamesCatalogGrid').innerHTML = appState.games.map(g => `
       <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-3.5">
         <div class="text-sm font-black text-white">${g.title}</div>
@@ -1033,7 +1032,6 @@
       </div>
     `).join('');
 
-    // انتخاب کنسول و چک‌باکس بازی‌ها در فرم رزرو
     const cSelect = document.getElementById('bookingConsoleSelect');
     const prevConsole = cSelect.value;
     cSelect.innerHTML = appState.consoles.map(c => `<option value="${c.id}">${c.name} (${formatToman(c.hourlyRate)}/ساعت)</option>`).join('');
@@ -1049,7 +1047,6 @@
       </label>
     `).join('');
 
-    // پیشخوان مدیریت
     const adminPanel = document.getElementById('adminPanelSection');
     if (appState.adminLoggedIn) {
       adminPanel.classList.remove('hidden');
