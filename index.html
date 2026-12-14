@@ -38,7 +38,7 @@
 <body class="selection:bg-sky-500 selection:text-white">
 
   <!-- نوار اعلان -->
-  <div id="toastBox" class="fixed bottom-5 left-5 z-[120] hidden max-w-sm rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl border"></div>
+  <div id="toastBox" class="fixed bottom-5 left-5 z-[140] hidden max-w-md rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl border"></div>
 
   <!-- هدر -->
   <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-md">
@@ -63,29 +63,28 @@
     </div>
   </header>
 
-  <!-- بخش اصلی صفحه مشتریان (وقتی مدیر وارد پنل می‌شود کاملاً مخفی می‌شود) -->
+  <!-- بخش اصلی صفحه مشتریان -->
   <main id="customerMainView" class="mx-auto max-w-7xl space-y-8 px-4 py-6">
 
     <!-- ورود / ثبت حساب کاربری مشتری -->
     <section id="customerAuthSection" class="neon-card rounded-3xl p-5 sm:p-6">
       <div class="mb-4">
         <h2 class="text-lg font-black text-white">ورود / ثبت حساب کاربری مشتری</h2>
-        <p class="text-xs text-slate-400">شماره تلفن و نام کاربری را وارد کنید؛ کد کاربری اختیاری است و تایید کد فقط در ثبت اولیه شماره انجام می‌شود.</p>
+        <p class="text-xs text-slate-400">برای مشاهده تایم‌های آزاد و ثبت رزرو، حتماً شماره تلفن و نام کاربری اختصاصی خود را وارد کنید (کد تایید ۶ رقمی فقط در ثبت‌نام اولیه پرسیده می‌شود).</p>
       </div>
 
-      <form id="authStep1Form" onsubmit="handleStartCustomerAuth(event)" class="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <form id="authStep1Form" onsubmit="handleStartCustomerAuth(event)" autocomplete="off" class="grid grid-cols-1 gap-4 md:grid-cols-4">
         <div>
           <label class="mb-1.5 block text-xs font-bold text-slate-300">شماره تلفن (۱۱ رقمی) *</label>
-          <input id="authPhone" type="tel" dir="ltr" required placeholder="09123456789" oninput="handlePhoneLookup()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
-          <p id="returningUserHint" class="mt-1 hidden text-[11px] font-bold text-emerald-400">این شماره قبلاً تایید و ثبت شده است؛ ورود مستقیم انجام می‌شود.</p>
+          <input id="authPhone" type="tel" dir="ltr" maxlength="11" autocomplete="off" required placeholder="09000000000" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1.5 block text-xs font-bold text-slate-300">نام کاربری *</label>
-          <input id="authUsername" type="text" required placeholder="نام کاربری مشتری" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
+          <label class="mb-1.5 block text-xs font-bold text-slate-300">نام کاربری اختصاصی *</label>
+          <input id="authUsername" type="text" dir="ltr" autocomplete="off" required placeholder="abcd1234" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none" />
         </div>
         <div>
           <label class="mb-1.5 block text-xs font-bold text-slate-300">کد کاربری (اختیاری)</label>
-          <input id="authUserCode" type="text" dir="ltr" placeholder="مثلاً 101 (خالی = خودکار)" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
+          <input id="authUserCode" type="text" dir="ltr" autocomplete="off" placeholder="101 (خالی = خودکار)" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none" />
         </div>
         <div class="flex items-end">
           <button type="submit" class="ps-gradient w-full rounded-xl px-4 py-2.5 text-sm font-black text-white shadow-lg hover:opacity-95 cursor-pointer">
@@ -98,7 +97,7 @@
       <div id="otpVerifyBox" class="mt-4 hidden rounded-2xl border border-sky-500/30 bg-slate-950/90 p-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p class="text-sm font-black text-sky-300">تایید اولیه شماره تلفن</p>
+            <p class="text-sm font-black text-sky-300">تایید اولیه شماره تلفن و نام کاربری</p>
             <p class="text-xs text-slate-400">کد تایید ۶ رقمی را وارد کنید (کد آزمایشی روی صفحه: <span id="demoOtpDisplay" class="rounded bg-sky-500/20 px-2 py-0.5 font-mono text-sm font-black text-amber-300"></span>)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -114,24 +113,29 @@
       </div>
     </section>
 
-    <!-- فضای شخصی مشتری -->
+    <!-- فضای شخصی مشتری (شامل کیف پول، رزروها و درخواست ویرایش تایم) -->
     <section id="customerDashboardSection" class="neon-card hidden rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
           <h2 class="text-lg font-black text-white">فضای شخصی حساب کاربری</h2>
           <p id="profileSummaryText" class="text-xs text-slate-400"></p>
         </div>
-        <div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-2 text-xs font-bold text-emerald-300">
-          حساب تاییدشده و دائمی
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-xs font-black text-amber-300">
+            موجودی کیف پول: <span id="userWalletBalanceText">۰ تومان</span>
+          </div>
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-2 text-xs font-bold text-emerald-300">
+            حساب تاییدشده و اختصاصی
+          </div>
         </div>
       </div>
 
       <div>
-        <h3 class="mb-3 text-sm font-black text-sky-300">رزروها و پرداخت‌های حساب من</h3>
+        <h3 class="mb-3 text-sm font-black text-sky-300">رزروها، وضعیت تایید و درخواست ویرایش تایم</h3>
         <div id="userBookingsList" class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
-    <!-- ویترین تبلیغاتی و وسوسه‌کننده بسته‌های تخفیف ویژه -->
+    <!-- ویترین تبلیغاتی بسته‌های تخفیف ویژه -->
     <section class="promo-showcase rounded-3xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/25 pb-4">
         <div class="space-y-1">
@@ -149,33 +153,51 @@
       <div id="specialPackagesGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
-    <!-- وضعیت زنده کنسول‌ها و مشخصات/بازی‌های هر سیستم -->
+    <!-- وضعیت زنده کنسول‌ها -->
     <section class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-black text-white">وضعیت زنده میزها و سیستم‌ها</h2>
-          <p class="text-xs text-slate-400">مشخصات، بازی‌ها، نوع نفر/دسته و گزینه‌های فعال رزرو هر سیستم</p>
-        </div>
+      <div>
+        <h2 class="text-lg font-black text-white">وضعیت زنده میزها و سیستم‌ها</h2>
+        <p class="text-xs text-slate-400">مشخصات، بازی‌ها، نرخ نیم‌ساعت و یک‌ساعت و گزینه‌های فعال رزرو هر سیستم</p>
       </div>
       <div id="liveConsolesGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
     </section>
 
-    <!-- کاتالوگ بازی‌های کلاب (نام فارسی | نام کامل انگلیسی | مخفف انگلیسی) -->
+    <!-- کاتالوگ بازی‌های کلاب -->
     <section class="neon-card rounded-3xl p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-black text-white">بازی‌های موجود در کلاپ</h2>
-          <p class="text-xs text-slate-400">نمایش نام فارسی رایج، نام کامل انگلیسی و مخفف بازی</p>
-        </div>
+      <div>
+        <h2 class="text-lg font-black text-white">بازی‌های موجود در کلاپ</h2>
+        <p class="text-xs text-slate-400">نمایش نام فارسی رایج، نام کامل انگلیسی و مخفف بازی</p>
       </div>
       <div id="gamesCatalogGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
-    <!-- فرم رزرو، بسته ویژه، کد تخفیف و پرداخت -->
+    <!-- فرم رزرو، بررسی تداخل، پیشنهاد جایگزین و پرداخت -->
     <section id="bookingSection" class="neon-card rounded-3xl p-5 sm:p-6 space-y-5">
-      <div>
-        <h2 class="text-lg font-black text-white">رزرو سیستم، اعمال بسته یا کد تخفیف و ثبت پرداخت</h2>
-        <p class="text-xs text-slate-400">ابتدا وارد حساب کاربری خود شوید، سپس سیستم، بسته ویژه یا تعداد دسته/ساعت و کد تخفیف را انتخاب کنید.</p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-white">رزرو سیستم، اعمال بسته یا کد تخفیف و ثبت پرداخت</h2>
+          <p class="text-xs text-slate-400">مدت بازی به‌صورت مضرب نیم‌ساعت (۰.۵، ۱، ۱.۵، ۲ ساعت به بالا) قابل انتخاب است.</p>
+        </div>
+        <button type="button" onclick="openAvailabilityModal()" class="rounded-xl border border-sky-400/50 bg-sky-500/15 px-4 py-2.5 text-xs font-black text-sky-300 hover:bg-sky-500/25 cursor-pointer">
+          مشاهده تایم‌های آزاد و رزرو سیستم‌ها
+        </button>
+      </div>
+
+      <!-- پیام قفل بودن پیش از ورود -->
+      <div id="bookingLockedNotice" class="rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4 text-xs font-bold text-amber-200 flex flex-wrap items-center justify-between gap-2">
+        <span>برای مشاهده تایم‌های آزاد سیستم‌ها و ثبت رزرو، ابتدا در بخش بالای صفحه با شماره تلفن و نام کاربری خود وارد شوید یا ثبت‌نام کنید.</span>
+        <button type="button" onclick="scrollToAuth()" class="rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-black text-slate-950 cursor-pointer">
+          رفتن به ورود / ثبت‌نام
+        </button>
+      </div>
+
+      <!-- باکس هشدار تداخل و دو پیشنهاد هوشمند -->
+      <div id="conflictWarningBox" class="hidden rounded-2xl border-2 border-rose-500/60 bg-rose-950/50 p-4 space-y-3">
+        <div class="flex items-start gap-2.5">
+          <span class="rounded-lg bg-rose-500 px-2 py-0.5 text-xs font-black text-white">هشدار تداخل رزرو</span>
+          <p id="conflictMainMessage" class="text-xs sm:text-sm font-bold text-rose-200 leading-relaxed"></p>
+        </div>
+        <div id="conflictSuggestionsGrid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
       </div>
 
       <div id="selectedPackageBanner" class="hidden rounded-2xl border border-amber-400/50 bg-amber-500/15 px-4 py-3 text-xs font-black text-amber-200 flex flex-wrap items-center justify-between gap-2">
@@ -200,7 +222,12 @@
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label class="mb-1.5 block text-xs font-bold text-slate-300">تاریخ شمسی (روز / ماه / سال)</label>
+              <div class="mb-1.5 flex items-center justify-between gap-1">
+                <label class="text-xs font-bold text-slate-300">تاریخ شمسی</label>
+                <button type="button" onclick="openAvailabilityModal()" class="text-[11px] font-black text-sky-300 underline cursor-pointer">
+                  تایم‌های آزاد
+                </button>
+              </div>
               <div class="grid grid-cols-3 gap-1.5">
                 <select id="jalaliDay" onchange="calculateBookingSummary()" class="rounded-xl border border-slate-700 bg-slate-950 px-2 py-2.5 text-xs text-white"></select>
                 <select id="jalaliMonth" onchange="calculateBookingSummary()" class="rounded-xl border border-slate-700 bg-slate-950 px-2 py-2.5 text-xs text-white"></select>
@@ -214,8 +241,8 @@
             </div>
 
             <div>
-              <label class="mb-1.5 block text-xs font-bold text-slate-300">مدت بازی (ساعت) *</label>
-              <input id="bookingHours" type="number" min="0.5" max="12" step="0.5" value="2" required oninput="handleManualBookingChange()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+              <label class="mb-1.5 block text-xs font-bold text-slate-300">مدت بازی (مضرب نیم‌ساعت) *</label>
+              <select id="bookingHours" required onchange="handleManualBookingChange()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white"></select>
             </div>
           </div>
 
@@ -239,14 +266,19 @@
             <p id="promoStatusMsg" class="text-xs text-slate-400">کدهای فعال در صورت داشتن را وارد کنید.</p>
           </div>
 
-          <!-- شماره کارت و آپلود رسید پرداخت -->
+          <!-- شماره کارت با دکمه کپی + آپلود رسید پرداخت -->
           <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="text-slate-300 font-bold">اطلاعات کارت پرداخت:</span>
-              <span id="displayCardInfo" class="font-mono font-bold text-sky-300" dir="ltr"></span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="displayCardInfo" class="font-mono font-bold text-sky-300" dir="ltr"></span>
+                <button type="button" onclick="copyCardNumber()" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 text-[11px] font-black text-sky-300 hover:bg-sky-500/25 cursor-pointer">
+                  کپی شماره کارت
+                </button>
+              </div>
             </div>
             <div>
-              <label class="mb-1 block text-xs font-bold text-slate-300">تصویر رسید پرداخت (اختیاری در تست / قابل آپلود)</label>
+              <label class="mb-1 block text-xs font-bold text-slate-300">تصویر رسید پرداخت (آپلود سریع برای بررسی مدیر)</label>
               <input id="receiptFileInput" type="file" accept="image/*" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-300" />
             </div>
           </div>
@@ -265,7 +297,11 @@
               <span id="sumHourlyRate" class="font-bold">۰ تومان</span>
             </div>
             <div class="flex justify-between text-xs text-slate-300">
-              <span>هزینه دسته‌های اضافه:</span>
+              <span>نرخ مستقل نیم‌ساعت:</span>
+              <span id="sumHalfHourlyRate" class="font-bold">۰ تومان</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-300">
+              <span>هزینه دسته‌های اضافه (واحد ساعتی):</span>
               <span id="sumExtraController" class="font-bold">۰ تومان</span>
             </div>
             <div class="flex justify-between text-xs text-slate-300">
@@ -276,8 +312,12 @@
               <span>تخفیف اعمال‌شده:</span>
               <span id="sumDiscount" class="font-bold">۰ تومان</span>
             </div>
+            <div id="walletDeductionRow" class="hidden flex justify-between text-xs text-amber-300">
+              <span>کسر از موجودی کیف پول:</span>
+              <span id="sumWalletUsed" class="font-bold">۰ تومان</span>
+            </div>
             <div class="border-t border-slate-800 pt-3 flex justify-between text-base font-black text-sky-300">
-              <span>مبلغ قابل پرداخت:</span>
+              <span>مبلغ قابل پرداخت کارت‌به‌کارت:</span>
               <span id="sumFinalTotal">۰ تومان</span>
             </div>
 
@@ -297,24 +337,138 @@
         <div>
           <span class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-black text-amber-300">محیط مجزای مدیریت</span>
           <h2 class="mt-1 text-xl font-black text-white">پیشخوان مدیریت کلاب</h2>
-          <p class="text-xs text-slate-400">QR کد و لینک اشتراک‌گذاری، بسته‌های تخفیف ویژه، سیستم‌ها، بازی‌ها، دسته‌های ۱ تا ۵، قیمت‌ها، کد تخفیف و رمز مدیر قابل ویرایش است.</p>
+          <p class="text-xs text-slate-400">مدیریت رزروها، درخواست‌های ویرایش، گزارش کارکرد و ساعت شلوغی، لیست کامل کاربران، بک‌آپ اطلاعات، QR کد، بسته‌ها، سیستم‌ها و نرخ‌ها.</p>
         </div>
         <button type="button" onclick="logoutAdmin()" class="rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-xs font-black text-rose-300 hover:bg-rose-900/70 cursor-pointer">
           خروج از پیشخوان مدیریت و بازگشت به صفحه مشتری
         </button>
       </div>
 
-      <!-- بخش QR کد واقعی و اشتراک‌گذاری هم‌زمان با لینک وب‌سایت -->
-      <div class="rounded-2xl border border-sky-400/35 bg-slate-950/80 p-4 sm:p-5 space-y-4">
+      <!-- تب‌های سریع داخل پیشخوان مدیریت -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+        <button type="button" onclick="switchAdminTab('all')" id="adminTabAll" class="rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-black text-slate-950 cursor-pointer">
+          همه بخش‌های مدیریت
+        </button>
+        <button type="button" onclick="switchAdminTab('reports')" id="adminTabReports" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">
+          گزارش کارکرد و ساعت شلوغی
+        </button>
+        <button type="button" onclick="switchAdminTab('users')" id="adminTabUsers" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">
+          لیست کامل کاربران
+        </button>
+        <button type="button" onclick="switchAdminTab('bookings')" id="adminTabBookings" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">
+          رزروها و درخواست‌های ویرایش
+        </button>
+        <button type="button" onclick="switchAdminTab('backup')" id="adminTabBackup" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">
+          بک‌آپ و بازیابی اطلاعات
+        </button>
+      </div>
+
+      <!-- بخش گزارش کارکرد (روزانه، هفتگی، ماهانه، سالانه، بازه دلخواه و ساعت اوج شلوغی) -->
+      <div data-admin-block="reports" class="rounded-2xl border border-emerald-400/35 bg-slate-950/80 p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-black text-sky-300">QR کد واقعی وب‌سایت و اشتراک‌گذاری یک‌جا</h3>
-            <p class="text-xs text-slate-400">QR کد و لینک وب‌سایت در یک کارت قرار دارند و می‌توانید مستقیماً در پیام‌رسان‌ها و اپلیکیشن‌ها به اشتراک بگذارید.</p>
+            <h3 class="text-base font-black text-emerald-300">گزارش کارکرد و تحلیل ساعت اوج شلوغی</h3>
+            <p class="text-xs text-slate-400">بررسی عملکرد کلاب در بازه‌های روزانه، هفتگی، ماهانه، سالانه یا بازه تاریخ دلخواه</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="reportPeriodSelect" onchange="renderAdminReports()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              <option value="all">کل زمان‌ها</option>
+              <option value="daily">امروز (روزانه)</option>
+              <option value="weekly">۷ روز اخیر (هفتگی)</option>
+              <option value="monthly">۳۰ روز اخیر (ماهانه)</option>
+              <option value="yearly">۳۶۵ روز اخیر (سالانه)</option>
+              <option value="custom">بازه تاریخ دلخواه</option>
+            </select>
           </div>
         </div>
 
+        <div id="customReportRangeBox" class="hidden grid grid-cols-1 gap-3 sm:grid-cols-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+          <div>
+            <label class="mb-1 block text-[11px] font-bold text-slate-400">از تاریخ (میلادی ثبت)</label>
+            <input id="reportStartDate" type="date" onchange="renderAdminReports()" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold text-slate-400">تا تاریخ (میلادی ثبت)</label>
+            <input id="reportEndDate" type="date" onchange="renderAdminReports()" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="renderAdminReports()" class="w-full rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-black text-slate-950 cursor-pointer">
+              اعمال بازه
+            </button>
+          </div>
+        </div>
+
+        <div id="reportStatsCards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <!-- بخش لیست کامل کاربران -->
+      <div data-admin-block="users" class="rounded-2xl border border-sky-400/35 bg-slate-950/80 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-black text-sky-300">لیست کامل کاربران ثبت‌نام‌شده</h3>
+            <p class="text-xs text-slate-400">مشاهده شماره تلفن، نام کاربری، زمان ثبت‌نام، آمار پرداخت، پرداخت کل، کیف پول، بیشترین ساعت و تاریخ حضور</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="userSearchInput" type="text" oninput="renderAdminUsersList()" placeholder="جستجو نام کاربری، شماره یا کد..." class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white" />
+            <select id="userSortSelect" onchange="renderAdminUsersList()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white">
+              <option value="newest">جدیدترین ثبت‌نام</option>
+              <option value="topPaid">بیشترین پرداخت کل</option>
+              <option value="topHours">بیشترین ساعت حضور</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminFullUsersGrid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+      </div>
+
+      <!-- بخش رزروها و درخواست‌های ویرایش تایم -->
+      <div data-admin-block="bookings" class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-white">لیست رزروهای مشتریان و درخواست‌های ویرایش</h3>
+            <p class="text-xs text-slate-400">تعیین وضعیت سه‌گانه (در انتظار تایید / تاییدشده / ردشده)، بررسی رسید با زوم و تایید/رد ویرایش تایم</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="bookingSearchInput" type="text" oninput="renderAdminBookings()" placeholder="جستجو مشتری، شماره یا میز..." class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white" />
+            <select id="bookingStatusFilter" onchange="renderAdminBookings()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white">
+              <option value="all">همه وضعیت‌ها</option>
+              <option value="pending">در انتظار تایید</option>
+              <option value="approved">تاییدشده</option>
+              <option value="rejected">ردشده</option>
+              <option value="edit_requested">دارای درخواست ویرایش</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminBookingsList" class="space-y-3"></div>
+      </div>
+
+      <!-- بخش بک‌آپ‌گیری و بازیابی مخصوص مدیریت -->
+      <div data-admin-block="backup" class="rounded-2xl border border-purple-400/35 bg-slate-950/80 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-purple-300">پشتیبان‌گیری (Backup) و بازیابی اطلاعات کلاب (مخصوص مدیریت)</h3>
+            <p class="text-xs text-slate-400">اطلاعات روی مرورگر ذخیره می‌شود؛ با دانلود فایل بکاپ، نسخه امنی از تمام کاربران، رزروها، کیف پول‌ها و تنظیمات خواهید داشت.</p>
+          </div>
+          <span id="lastBackupBadge" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-slate-300"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="exportBackupFile()" class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-black text-white hover:bg-purple-500 cursor-pointer">
+            دانلود فایل بکاپ کامل (.json)
+          </button>
+          <label class="rounded-xl border border-purple-400/40 bg-purple-950/40 px-4 py-2.5 text-xs font-black text-purple-200 hover:bg-purple-900/50 cursor-pointer">
+            بازیابی از فایل بکاپ
+            <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- بخش QR کد واقعی و اشتراک‌گذاری هم‌زمان با لینک وب‌سایت (حفظ‌شده بدون تغییر) -->
+      <div data-admin-block="config" class="rounded-2xl border border-sky-400/35 bg-slate-950/80 p-4 sm:p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-black text-sky-300">QR کد واقعی وب‌سایت و اشتراک‌گذاری یک‌جا</h3>
+          <p class="text-xs text-slate-400">QR کد و لینک وب‌سایت در یک کارت قرار دارند و می‌توانید مستقیماً در پیام‌رسان‌ها و اپلیکیشن‌ها به اشتراک بگذارید.</p>
+        </div>
+
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-center">
-          <!-- کارت QR کد + لینک زیر آن -->
           <div class="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-slate-800 bg-slate-900/90 p-5 text-center space-y-3">
             <div id="adminQrCanvas" class="rounded-2xl bg-white p-3.5 shadow-lg inline-flex items-center justify-center"></div>
             <div class="w-full space-y-1">
@@ -323,7 +477,6 @@
             </div>
           </div>
 
-          <!-- کنترل لینک و دکمه‌های اشتراک‌گذاری در اپلیکیشن‌های مختلف -->
           <div class="lg:col-span-7 space-y-4">
             <div>
               <label class="mb-1.5 block text-xs font-bold text-slate-300">آدرس وب‌سایت برای QR کد و اشتراک‌گذاری</label>
@@ -361,8 +514,8 @@
         </div>
       </div>
 
-      <!-- ۱. مدیریت و ویرایش بسته‌های تخفیف ویژه -->
-      <div class="rounded-2xl border border-amber-400/35 bg-slate-950/75 p-4 sm:p-5 space-y-4">
+      <!-- مدیریت و ویرایش بسته‌های تخفیف ویژه -->
+      <div data-admin-block="config" class="rounded-2xl border border-amber-400/35 bg-slate-950/75 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-amber-300">مدیریت و ویرایش بسته‌های تخفیف ویژه (یک‌نفره و دونفره)</h3>
 
         <form onsubmit="handleSavePackage(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
@@ -390,22 +543,27 @@
         <div id="adminPackagesList" class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
       </div>
 
-      <!-- ۲. افزودن / ویرایش کنسول یا میز و تعیین وضعیت دسته‌های ۱ تا ۵ -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
-        <h3 class="text-base font-black text-white">افزودن / ویرایش سیستم (نام، مشخصات، بازی‌ها و دسته‌های ۱ تا ۵)</h3>
+      <!-- افزودن / ویرایش کنسول یا میز (با نرخ مستقل نیم‌ساعت و نرخ یک‌ساعت) -->
+      <div data-admin-block="config" class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
+        <h3 class="text-base font-black text-white">افزودن / ویرایش سیستم (نرخ مستقل نیم‌ساعت، نرخ یک‌ساعت و دسته‌های ۱ تا ۵)</h3>
 
         <form id="adminConsoleForm" onsubmit="handleSaveConsole(event)" class="space-y-4">
           <input type="hidden" id="editConsoleId" />
 
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-5">
             <div>
               <label class="mb-1 block text-xs font-bold text-slate-300">نام سیستم / میز *</label>
               <input id="consoleName" type="text" required placeholder="مثلاً میز شماره ۱ — PS5" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
             </div>
 
             <div>
-              <label class="mb-1 block text-xs font-bold text-slate-300">نرخ ساعتی پایه (تومان) *</label>
-              <input id="consoleHourlyRate" type="number" min="0" step="1000" required value="100000" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+              <label class="mb-1 block text-xs font-bold text-amber-300">نرخ مستقل نیم‌ساعت (تومان) *</label>
+              <input id="consoleHalfHourlyRate" type="number" min="0" step="1000" required value="100000" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold text-emerald-300">نرخ پایه یک‌ساعت (تومان) *</label>
+              <input id="consoleHourlyRate" type="number" min="0" step="1000" required value="150000" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
             </div>
 
             <div>
@@ -415,7 +573,7 @@
                 <option value="مخصوص دونفره">مخصوص دونفره</option>
                 <option value="مخصوص سه‌نفره">مخصوص سه‌نفره</option>
                 <option value="مخصوص چهارنفره">مخصوص چهارنفره</option>
-                <option value="چندحالته (۱ تا ۵ دسته)">چندحالته (۱ تا ۵ دسته)</option>
+                <option value="چندحالته (۱ تا ۵ دسته)" selected>چندحالته (۱ تا ۵ دسته)</option>
               </select>
             </div>
 
@@ -440,7 +598,6 @@
             </div>
           </div>
 
-          <!-- فعال‌سازی دستی گزینه‌های ۱ دسته، ۲ دسته، ۳ دسته، ۴ دسته و ۵ دسته برای این سیستم -->
           <div class="rounded-xl border border-sky-500/25 bg-slate-900/90 p-3.5 space-y-2">
             <p class="text-xs font-black text-sky-300">گزینه‌های قابل انتخاب برای رزرو این سیستم (دستی فعال/غیرفعال کنید):</p>
             <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-200">
@@ -457,7 +614,7 @@
                 <input type="checkbox" name="allowedControllerOpt" value="4" checked class="accent-sky-400" /> ۴ دسته
               </label>
               <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" name="allowedControllerOpt" value="5" checked class="accent-sky-400" /> ۵ دسته
+                <input type="checkbox" name="allowedControllerOpt" value="5" class="accent-sky-400" /> ۵ دسته
               </label>
             </div>
           </div>
@@ -475,8 +632,8 @@
         <div id="adminConsolesList" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </div>
 
-      <!-- ۳. مدیریت بازی‌های کلاب (نام فارسی، نام کامل انگلیسی، مخفف انگلیسی) -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
+      <!-- مدیریت بازی‌ها و کدهای تخفیف و تنظیمات کلاب -->
+      <div data-admin-block="config" class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-white">مدیریت، افزودن و ویرایش بازی‌ها</h3>
         <form onsubmit="handleSaveGame(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <input type="hidden" id="editGameId" />
@@ -495,8 +652,7 @@
         <div id="adminGamesList" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
 
-      <!-- ۴. مدیریت کدهای تخفیف -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
+      <div data-admin-block="config" class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
         <h3 class="text-base font-black text-white">مدیریت کدهای تخفیف</h3>
         <form onsubmit="handleAddPromo(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <input id="newPromoCode" type="text" dir="ltr" required placeholder="کد تخفیف (مثلاً OFF20)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm uppercase text-white" />
@@ -512,16 +668,15 @@
         <div id="adminPromoList" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
 
-      <!-- ۵. تنظیمات کلاب، محاسبه قیمت و تغییر نام کاربری / رمز عبور مدیر -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
-        <h3 class="text-base font-black text-white">تنظیمات کلاب، قیمت‌گذاری و حساب مدیریت</h3>
+      <div data-admin-block="config" class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-4">
+        <h3 class="text-base font-black text-white">تنظیمات کلاب، نرخ دسته اضافه و حساب مدیریت</h3>
         <form onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <label class="mb-1 block text-xs font-bold text-slate-300">نام کلاب</label>
             <input id="setClubTitle" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
           </div>
           <div>
-            <label class="mb-1 block text-xs font-bold text-slate-300">هزینه هر دسته اضافه نسبت به ۱ دسته (تومان)</label>
+            <label class="mb-1 block text-xs font-bold text-slate-300">هزینه هر دسته اضافه (به ازای هر واحد ساعت کامل — تومان)</label>
             <input id="setExtraControllerFee" type="number" min="0" step="1000" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white" />
           </div>
           <div>
@@ -543,42 +698,98 @@
           </div>
         </form>
       </div>
-
-      <!-- ۶. لیست رزروهای ثبت‌شده -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-3">
-        <h3 class="text-base font-black text-white">لیست رزروهای مشتریان</h3>
-        <div id="adminBookingsList" class="space-y-2"></div>
-      </div>
     </div>
   </section>
 
-  <!-- مودال ورود به پیشخوان مدیریت -->
-  <div id="adminGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="neon-card w-full max-w-md rounded-2xl p-6 space-y-4">
-      <h3 class="text-lg font-black text-white">ورود به پیشخوان مدیریت</h3>
-      <p class="text-xs text-slate-400">نام کاربری و رمز عبور مدیریت را وارد کنید.</p>
-      <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+  <!-- مودال‌های سیستم -->
+  <!-- ۱. مودال تقویمی مشاهده تایم‌های آزاد و رزرو سیستم‌ها -->
+  <div id="availabilityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="neon-card w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
-          <label class="mb-1 block text-xs font-bold text-slate-300">نام کاربری</label>
-          <input id="adminUserInput" type="text" dir="ltr" autocomplete="off" required placeholder="نام کاربری مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+          <h3 class="text-lg font-black text-white">تقویم مشاهده تایم‌های آزاد و رزرو سیستم‌ها</h3>
+          <p class="text-xs text-slate-400">تاریخ مورد نظر را انتخاب کنید تا بازه‌های پر (در انتظار/تاییدشده) و تایم‌های آزاد هر سیستم نمایش داده شود.</p>
         </div>
+        <button type="button" onclick="closeAvailabilityModal()" class="rounded-xl border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+          بستن
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 max-w-md">
+        <select id="availDay" onchange="renderAvailabilityCalendar()" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"></select>
+        <select id="availMonth" onchange="renderAvailabilityCalendar()" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"></select>
+        <select id="availYear" onchange="renderAvailabilityCalendar()" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"></select>
+      </div>
+
+      <div id="availabilityCalendarBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ۲. مودال درخواست ویرایش تایم رزرو توسط مشتری -->
+  <div id="editBookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="neon-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-black text-white">درخواست ویرایش تایم / سیستم رزرو</h3>
+        <button type="button" onclick="closeEditBookingModal()" class="text-xs font-bold text-slate-400 hover:text-white cursor-pointer">بستن</button>
+      </div>
+      <form onsubmit="submitBookingEditRequest(event)" class="space-y-3">
+        <input type="hidden" id="editReqBookingId" />
         <div>
-          <label class="mb-1 block text-xs font-bold text-slate-300">رمز عبور</label>
-          <input id="adminPassInput" type="password" dir="ltr" autocomplete="new-password" required placeholder="رمز عبور مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+          <label class="mb-1 block text-xs font-bold text-slate-300">سیستم جدید</label>
+          <select id="editReqConsole" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"></select>
         </div>
+        <div class="grid grid-cols-3 gap-2">
+          <select id="editReqDay" class="rounded-xl border border-slate-700 bg-slate-950 px-2 py-2 text-xs text-white"></select>
+          <select id="editReqMonth" class="rounded-xl border border-slate-700 bg-slate-950 px-2 py-2 text-xs text-white"></select>
+          <select id="editReqYear" class="rounded-xl border border-slate-700 bg-slate-950 px-2 py-2 text-xs text-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-300">ساعت شروع جدید</label>
+            <input id="editReqStartTime" type="time" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-300">مدت جدید (مضرب نیم‌ساعت)</label>
+            <select id="editReqHours" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"></select>
+          </div>
+        </div>
+        <p class="text-[11px] text-amber-300 leading-relaxed">
+          • در صورت کاهش تایم و تایید مدیر، مابه‌التفاوت به کیف پول شما اضافه می‌شود.<br/>
+          • در صورت افزایش تایم، پس از تایید اولیه مدیر، شماره کارت پرداخت مابه‌التفاوت برای شما فعال می‌شود.
+        </p>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAdminGate()" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
-            انصراف
-          </button>
-          <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2 text-xs font-black text-slate-950 hover:bg-amber-400 cursor-pointer">
-            ورود
-          </button>
+          <button type="button" onclick="closeEditBookingModal()" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold text-slate-300 cursor-pointer">انصراف</button>
+          <button type="submit" class="ps-gradient rounded-xl px-4 py-2 text-xs font-black text-white cursor-pointer">ارسال درخواست به مدیریت</button>
         </div>
       </form>
     </div>
   </div>
+
+  <!-- ۳. مودال مشاهده رسید تمام‌صفحه با زوم و ذخیره در گالری -->
+  <div id="receiptViewerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+    <div class="neon-card w-full max-w-3xl rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-black text-white">بررسی تصویر رسید پرداخت</h3>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="toggleReceiptZoom()" class="rounded-xl bg-sky-500/20 px-3 py-1.5 text-xs font-black text-sky-300 cursor-pointer">زوم / تغییر اندازه</button>
+          <a id="downloadReceiptBtn" download="receipt-ps5-club.png" class="rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-black text-slate-950 cursor-pointer">ذخیره در گالری</a>
+          <button type="button" onclick="closeReceiptViewer()" class="rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-300 cursor-pointer">بستن</button>
+        </div>
+      </div>
+      <div class="max-h-[75vh] overflow-auto rounded-2xl bg-slate-950 p-3 flex items-center justify-center">
+        <img id="receiptViewerImg" src="" alt="تصویر رسید" class="max-h-[68vh] w-auto rounded-xl transition-transform duration-200 cursor-zoom-in" onclick="toggleReceiptZoom()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ۴. مودال ورود به پیشخوان مدیریت -->
+  <div id="adminGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="neon-card w-full max-w-md rounded-2xl p-6 space-y-4">
+      <h3 class="text-lg font-black text-white">ورود به پیشخوان مدیریت</h3>
+      <p class="text-xs text-slate-400">نام کاربری و رمز عبور مدیریت را وارد کنید.</p>
+      <form onsubmit="verifyAdminLogin(event)" class
 <script>
-  const STORAGE_KEY = 'PS5_CLUB_STATE_V5';
+  const STORAGE_KEY = 'PS5_CLUB_STATE_V6';
   const DEFAULT_WEBSITE_URL = 'https://mohsendehghani692-prog.github.io/ps5-club.-/';
   const JALALI_MONTHS = [
     'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
@@ -612,11 +823,12 @@
   const DEFAULT_STATE = {
     settings: {
       clubTitle: 'کلاپ گیمینگ PS5',
-      extraControllerFee: 25000,
+      extraControllerFee: 50000,
       cardInfo: '6037-9979-0000-1234 — به نام مدیریت کلاب',
       websiteUrl: DEFAULT_WEBSITE_URL,
       adminUsername: '@Mohsen51535759',
-      adminPassword: '@Mohsen51535759'
+      adminPassword: '@Mohsen51535759',
+      lastBackupAt: null
     },
     registeredUsers: {},
     activeUserPhone: null,
@@ -625,7 +837,8 @@
       {
         id: 'c-1',
         name: 'میز شماره ۱ — PS5',
-        hourlyRate: 100000,
+        halfHourlyRate: 100000,
+        hourlyRate: 150000,
         playerMode: 'چندحالته (۱ تا ۵ دسته)',
         status: 'free',
         specs: 'تلویزیون 4K + دسته DualSense + نصب کامل بازی‌ها',
@@ -635,7 +848,8 @@
       {
         id: 'c-2',
         name: 'میز شماره ۲ — PS5',
-        hourlyRate: 100000,
+        halfHourlyRate: 100000,
+        hourlyRate: 150000,
         playerMode: 'چندحالته (۱ تا ۵ دسته)',
         status: 'free',
         specs: 'تلویزیون 4K + دسته DualSense + نصب کامل بازی‌ها',
@@ -656,12 +870,17 @@
   let pendingOtpData = null;
   let activePromoResult = null;
   let selectedPackageId = null;
+  let receiptZoomed = false;
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('PS5_CLUB_STATE_V5');
       if (!raw) return structuredClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
+      const mergedConsoles = (parsed.consoles || DEFAULT_STATE.consoles).map(c => ({
+        halfHourlyRate: 100000,
+        ...c
+      }));
       return {
         ...structuredClone(DEFAULT_STATE),
         ...parsed,
@@ -669,6 +888,7 @@
           ...structuredClone(DEFAULT_STATE.settings),
           ...(parsed.settings || {})
         },
+        consoles: mergedConsoles,
         specialPackages: Array.isArray(parsed.specialPackages) && parsed.specialPackages.length
           ? parsed.specialPackages
           : structuredClone(DEFAULT_SPECIAL_PACKAGES)
@@ -679,8 +899,7 @@
   }
 
   function saveState() {
-    const { adminLoggedIn, ...cleanState } = appState;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
   }
 
   function formatToman(num) {
@@ -698,143 +917,414 @@
       error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
       info: 'bg-sky-950/95 border-sky-500/50 text-sky-200'
     };
-    box.className = `fixed bottom-5 left-5 z-[120] max-w-sm rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl border ${styles[type] || styles.info}`;
+    box.className = `fixed bottom-5 left-5 z-[140] max-w-md rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl border ${styles[type] || styles.info}`;
     box.textContent = msg;
     box.classList.remove('hidden');
     clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
   }
 
-  function initJalaliSelects() {
-    const dayEl = document.getElementById('jalaliDay');
-    const monthEl = document.getElementById('jalaliMonth');
-    const yearEl = document.getElementById('jalaliYear');
-
-    dayEl.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
-    monthEl.innerHTML = JALALI_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
-    yearEl.innerHTML = [1404, 1405, 1406].map(y => `<option value="${y}" ${y === 1405 ? 'selected' : ''}>${y}</option>`).join('');
+  function scrollToAuth() {
+    document.getElementById('customerAuthSection').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('authPhone').focus();
   }
 
-  // --- QR کد واقعی و اشتراک‌گذاری هم‌زمان در پنل مدیریت ---
-  function renderAdminQrAndShare() {
-    const qrContainer = document.getElementById('adminQrCanvas');
-    if (!qrContainer) return;
+  function initJalaliAndHourSelects() {
+    const dayOpts = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+    const monthOpts = JALALI_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+    const yearOpts = [1404, 1405, 1406].map(y => `<option value="${y}" ${y === 1405 ? 'selected' : ''}>${y}</option>`).join('');
 
-    const url = (appState.settings.websiteUrl || DEFAULT_WEBSITE_URL).trim();
-    const clubName = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
-    const shareBundle = `${clubName}\nرزرو آنلاین و مشاهده میزها و بسته‌های ویژه:\n${url}`;
+    ['jalaliDay', 'availDay', 'editReqDay'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = dayOpts;
+    });
+    ['jalaliMonth', 'availMonth', 'editReqMonth'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = monthOpts;
+    });
+    ['jalaliYear', 'availYear', 'editReqYear'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = yearOpts;
+    });
 
-    qrContainer.innerHTML = '';
-    if (typeof QRCode !== 'undefined') {
-      new QRCode(qrContainer, {
-        text: url,
-        width: 184,
-        height: 184,
-        colorDark: '#020617',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.H
-      });
+    // فقط مضرب‌های نیم‌ساعت: 0.5، 1، 1.5، 2 تا 12 ساعت
+    const halfHourOptions = [];
+    for (let h = 0.5; h <= 12; h += 0.5) {
+      const label = h === 0.5 ? 'نیم ساعت (۰.۵)' : Number.isInteger(h) ? `${h} ساعت` : `${Math.floor(h)} ساعت و نیم (${h})`;
+      halfHourOptions.push(`<option value="${h}" ${h === 1 ? 'selected' : ''}>${label}</option>`);
+    }
+    ['bookingHours', 'editReqHours'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = halfHourOptions.join('');
+    });
+  }
+
+  // --- محاسبه دقیق هزینه بر اساس فرمول توافق‌شده ---
+  function computeRawBookingCost(consoleObj, controllers, hours, pkgObj = null) {
+    const safeHours = Math.max(0.5, Math.round(Number(hours) * 2) / 2);
+    const extraFeeUnit = Number(appState.settings.extraControllerFee || 0);
+    const extraControllers = Math.max(0, Number(controllers) - 1);
+    // دسته اضافه به ازای هر واحد ساعت کامل محاسبه می‌شود (0.5 و 1 ساعت = 1 واحد، 1.5 و 2 ساعت = 2 واحد)
+    const billableControllerHours = Math.ceil(safeHours);
+    const extraTotal = extraControllers * extraFeeUnit * billableControllerHours;
+
+    if (pkgObj) {
+      return {
+        baseTimeCost: Number(pkgObj.price || 0),
+        extraTotal: 0,
+        totalRaw: Number(pkgObj.price || 0)
+      };
     }
 
-    document.getElementById('adminQrLinkText').textContent = url;
-    const urlInput = document.getElementById('qrWebsiteUrlInput');
-    if (document.activeElement !== urlInput) {
-      urlInput.value = url;
-    }
+    const halfRate = Number(consoleObj?.halfHourlyRate ?? 100000);
+    const hourRate = Number(consoleObj?.hourlyRate ?? 150000);
+    // نیم ساعت نرخ کاملاً مستقل دارد؛ ۱ ساعت به بالا مضرب نیم‌ساعت از نرخ یک‌ساعته است
+    const baseTimeCost = safeHours === 0.5
+      ? halfRate
+      : Math.round(hourRate * safeHours);
 
-    const captionEl = document.getElementById('shareCaptionText');
-    if (document.activeElement !== captionEl) {
-      captionEl.value = shareBundle;
-    }
-
-    const encodedText = encodeURIComponent(shareBundle);
-    document.getElementById('shareTelegramBtn').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(clubName)}`;
-    document.getElementById('shareWhatsAppBtn').href = `https://wa.me/?text=${encodedText}`;
+    return {
+      baseTimeCost,
+      extraTotal,
+      totalRaw: baseTimeCost + extraTotal
+    };
   }
 
-  function updateQrCodeUrl() {
-    const newUrl = document.getElementById('qrWebsiteUrlInput').value.trim();
-    if (!newUrl) {
-      return showToast('آدرس وب‌سایت را وارد کنید.', 'error');
-    }
-    appState.settings.websiteUrl = newUrl;
-    const clubName = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
-    document.getElementById('shareCaptionText').value = `${clubName}\nرزرو آنلاین و مشاهده میزها و بسته‌های ویژه:\n${newUrl}`;
-    saveState();
-    renderAdminQrAndShare();
-    showToast('QR کد و لینک اشتراک‌گذاری به‌روزرسانی شد.', 'success');
+  // --- تبدیل ساعت به دقیقه و تشخیص تداخل زمانی ---
+  function timeToMinutes(t) {
+    const [hh, mm] = (t || '00:00').split(':').map(Number);
+    return (hh || 0) * 60 + (mm || 0);
   }
 
-  function getQrDataUrl() {
-    const canvas = document.querySelector('#adminQrCanvas canvas');
-    if (canvas) return canvas.toDataURL('image/png');
-    const img = document.querySelector('#adminQrCanvas img');
-    return img ? img.src : null;
+  function minutesToTime(mins) {
+    const wrapped = ((mins % 1440) + 1440) % 1440;
+    const hh = String(Math.floor(wrapped / 60)).padStart(2, '0');
+    const mm = String(wrapped % 60).padStart(2, '0');
+    return `${hh}:${mm}`;
   }
 
-  async function shareInApp() {
-    const url = (appState.settings.websiteUrl || DEFAULT_WEBSITE_URL).trim();
-    const title = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
-    const text = document.getElementById('shareCaptionText').value.trim() || `${title}\n${url}`;
+  function getSelectedDateStr(dayId = 'jalaliDay', monthId = 'jalaliMonth', yearId = 'jalaliYear') {
+    const y = document.getElementById(yearId).value;
+    const m = document.getElementById(monthId).selectedOptions[0]?.text || '';
+    const d = document.getElementById(dayId).value;
+    return `${y}/${m}/${d}`;
+  }
 
-    try {
-      const qrDataUrl = getQrDataUrl();
-      if (navigator.share && qrDataUrl) {
-        const res = await fetch(qrDataUrl);
-        const blob = await res.blob();
-        const file = new File([blob], 'ps5-club-qr.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ title, text, url, files: [file] });
-          return;
+  function isSlotBlocking(booking) {
+    // فقط رزروهای در انتظار تایید و تاییدشده جلو رزرو را می‌گیرند؛ رزروهای ردشده آزادند
+    return booking.status !== 'rejected';
+  }
+
+  function findSlotConflict(consoleId, dateStr, startTime, hours, ignoreBookingId = null) {
+    const reqStart = timeToMinutes(startTime);
+    const reqEnd = reqStart + Math.round(Number(hours) * 60);
+
+    return appState.bookings.find(b => {
+      if (ignoreBookingId && b.id === ignoreBookingId) return false;
+      if (!isSlotBlocking(b)) return false;
+      if (b.consoleId !== consoleId || b.dateStr !== dateStr) return false;
+      const bStart = timeToMinutes(b.startTime);
+      const bEnd = bStart + Math.round(Number(b.hours) * 60);
+      return reqStart < bEnd && reqEnd > bStart;
+    }) || null;
+  }
+
+  function findNearestFreeTimeOnConsole(consoleId, dateStr, desiredStartTime, hours, ignoreBookingId = null) {
+    const durationMins = Math.round(Number(hours) * 60);
+    const desiredStart = timeToMinutes(desiredStartTime);
+    let bestStart = null;
+    let bestDiff = Infinity;
+
+    // بررسی بازه‌های نیم‌ساعته بین 09:00 تا 23:30
+    for (let cand = 9 * 60; cand + durationMins <= 24 * 60; cand += 30) {
+      const candStr = minutesToTime(cand);
+      if (!findSlotConflict(consoleId, dateStr, candStr, hours, ignoreBookingId)) {
+        const diff = Math.abs(cand - desiredStart);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestStart = candStr;
         }
       }
-      if (navigator.share) {
-        await navigator.share({ title, text, url });
-        return;
-      }
-      await copyShareBundle();
-      showToast('در این مرورگر منوی اشتراک مستقیم باز نشد؛ متن و لینک کپی شد.', 'info');
-    } catch (err) {
-      if (err && err.name !== 'AbortError') {
-        copyShareBundle();
-      }
     }
+    return bestStart;
   }
 
-  async function copyShareBundle() {
-    const text = document.getElementById('shareCaptionText').value.trim();
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('متن و لینک وب‌سایت کپی شد.', 'success');
-    } catch {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast('متن و لینک وب‌سایت کپی شد.', 'success');
+  function findAlternativeFreeConsole(excludeConsoleId, dateStr, startTime, hours, controllers = 1) {
+    // ابتدا سیستمی که دقیقاً در همان تایم درخواستی آزاد است
+    const exactMatch = appState.consoles.find(c =>
+      c.id !== excludeConsoleId &&
+      (c.allowedControllers || [1]).includes(Number(controllers)) &&
+      !findSlotConflict(c.id, dateStr, startTime, hours)
+    );
+    if (exactMatch) {
+      return { console: exactMatch, time: startTime, exact: true };
     }
+
+    // در غیر این صورت سیستمی با نزدیک‌ترین ساعت آزاد
+    let bestAlt = null;
+    let bestDiff = Infinity;
+    const desiredMins = timeToMinutes(startTime);
+
+    appState.consoles.forEach(c => {
+      if (c.id === excludeConsoleId) return;
+      if (!(c.allowedControllers || [1]).includes(Number(controllers))) return;
+      const nearTime = findNearestFreeTimeOnConsole(c.id, dateStr, startTime, hours);
+      if (nearTime) {
+        const diff = Math.abs(timeToMinutes(nearTime) - desiredMins);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestAlt = { console: c, time: nearTime, exact: false };
+        }
+      }
+    });
+    return bestAlt;
   }
 
-  function downloadQrImage() {
-    const dataUrl = getQrDataUrl();
-    if (!dataUrl) return showToast('تصویر QR آماده نیست.', 'error');
-    const link = document.createElement('a');
-    link.href = dataUrl;
-    link.download = 'ps5-club-qrcode.png';
-    link.click();
-    showToast('تصویر QR کد دانلود شد.', 'success');
+  function applySuggestedSlot(consoleId, startTime) {
+    document.getElementById('bookingConsoleSelect').value = consoleId;
+    onBookingConsoleChange();
+    document.getElementById('bookingStartTime').value = startTime;
+    calculateBookingSummary();
+    showToast('پیشنهاد جایگزین روی فرم رزرو اعمال شد.', 'success');
   }
 
-  // --- انتخاب و مدیریت بسته‌های تخفیف ویژه ---
+  function updateConflictBanner() {
+    const box = document.getElementById('conflictWarningBox');
+    const cId = document.getElementById('bookingConsoleSelect').value;
+    const c = appState.consoles.find(item => item.id === cId);
+    const dateStr = getSelectedDateStr();
+    const startTime = document.getElementById('bookingStartTime').value;
+    const hours = parseFloat(document.getElementById('bookingHours').value || '1');
+    const controllers = parseInt(document.getElementById('bookingControllersSelect').value || '1', 10);
+
+    if (!c) {
+      box.classList.add('hidden');
+      return null;
+    }
+
+    const conflict = findSlotConflict(c.id, dateStr, startTime, hours);
+    if (!conflict) {
+      box.classList.add('hidden');
+      return null;
+    }
+
+    const conflictEnd = minutesToTime(timeToMinutes(conflict.startTime) + Math.round(Number(conflict.hours) * 60));
+    document.getElementById('conflictMainMessage').textContent =
+      `هشدار: «${c.name}» در تاریخ ${dateStr} از ساعت ${conflict.startTime} تا ${conflictEnd} قبلاً رزرو شده است و امکان رزرو هم‌زمان وجود ندارد.`;
+
+    const nearestTime = findNearestFreeTimeOnConsole(c.id, dateStr, startTime, hours);
+    const altConsoleObj = findAlternativeFreeConsole(c.id, dateStr, startTime, hours, controllers);
+
+    const cards = [];
+    if (nearestTime) {
+      const endNear = minutesToTime(timeToMinutes(nearestTime) + Math.round(hours * 60));
+      cards.push(`
+        <div class="rounded-xl border border-amber-400/40 bg-slate-950/90 p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-black text-amber-300">پیشنهاد ۱: نزدیک‌ترین تایم آزاد همین سیستم</div>
+            <div class="text-slate-300 mt-0.5">${c.name} — ساعت <strong>${nearestTime}</strong> تا <strong>${endNear}</strong></div>
+          </div>
+          <button type="button" onclick="applySuggestedSlot('${c.id}', '${nearestTime}')" class="rounded-lg bg-amber-500 px-3 py-1.5 font-black text-slate-950 cursor-pointer">
+            انتخاب تایم
+          </button>
+        </div>
+      `);
+    }
+
+    if (altConsoleObj) {
+      const endAlt = minutesToTime(timeToMinutes(altConsoleObj.time) + Math.round(hours * 60));
+      cards.push(`
+        <div class="rounded-xl border border-sky-400/40 bg-slate-950/90 p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-black text-sky-300">پیشنهاد ۲: سیستم آزاد جایگزین</div>
+            <div class="text-slate-300 mt-0.5">${altConsoleObj.console.name} — ساعت <strong>${altConsoleObj.time}</strong> تا <strong>${endAlt}</strong></div>
+          </div>
+          <button type="button" onclick="applySuggestedSlot('${altConsoleObj.console.id}', '${altConsoleObj.time}')" class="rounded-lg bg-sky-500 px-3 py-1.5 font-black text-slate-950 cursor-pointer">
+            انتخاب سیستم
+          </button>
+        </div>
+      `);
+    }
+
+    document.getElementById('conflictSuggestionsGrid').innerHTML = cards.length
+      ? cards.join('')
+      : `<div class="text-xs text-slate-300">در این تاریخ بازه آزاد دیگری یافت نشد؛ لطفاً تاریخ دیگری را بررسی کنید.</div>`;
+
+    box.classList.remove('hidden');
+    return conflict;
+  }
+  // --- تقویم مشاهده تایم‌های آزاد و رزرو سیستم‌ها (فقط پس از ورود مشتری) ---
+  function openAvailabilityModal() {
+    const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
+    if (!activeUser) {
+      scrollToAuth();
+      return showToast('ابتدا نام کاربری و شماره تلفن خود را وارد کنید تا تایم‌های آزاد نمایش داده شود.', 'error');
+    }
+    document.getElementById('availDay').value = document.getElementById('jalaliDay').value;
+    document.getElementById('availMonth').value = document.getElementById('jalaliMonth').value;
+    document.getElementById('availYear').value = document.getElementById('jalaliYear').value;
+    renderAvailabilityCalendar();
+    document.getElementById('availabilityModal').classList.remove('hidden');
+    document.getElementById('availabilityModal').classList.add('flex');
+  }
+
+  function closeAvailabilityModal() {
+    document.getElementById('availabilityModal').classList.add('hidden');
+    document.getElementById('availabilityModal').classList.remove('flex');
+  }
+
+  function pickCalendarSlot(consoleId, startTime) {
+    document.getElementById('jalaliDay').value = document.getElementById('availDay').value;
+    document.getElementById('jalaliMonth').value = document.getElementById('availMonth').value;
+    document.getElementById('jalaliYear').value = document.getElementById('availYear').value;
+    document.getElementById('bookingConsoleSelect').value = consoleId;
+    onBookingConsoleChange();
+    document.getElementById('bookingStartTime').value = startTime;
+    calculateBookingSummary();
+    closeAvailabilityModal();
+    showToast('تاریخ، سیستم و ساعت انتخابی از تقویم روی فرم رزرو قرار گرفت.', 'success');
+  }
+
+  function renderAvailabilityCalendar() {
+    const dateStr = getSelectedDateStr('availDay', 'availMonth', 'availYear');
+    const body = document.getElementById('availabilityCalendarBody');
+
+    body.innerHTML = appState.consoles.map(c => {
+      const slotsHtml = [];
+      for (let mins = 10 * 60; mins < 23 * 60; mins += 30) {
+        const sTime = minutesToTime(mins);
+        const conflict = findSlotConflict(c.id, dateStr, sTime, 0.5);
+        if (conflict) {
+          slotsHtml.push(`
+            <div class="rounded-lg border border-rose-500/40 bg-rose-950/60 px-2.5 py-1.5 text-center font-mono text-[11px] font-bold text-rose-300">
+              ${sTime} (رزرو)
+            </div>
+          `);
+        } else {
+          slotsHtml.push(`
+            <button type="button" onclick="pickCalendarSlot('${c.id}', '${sTime}')" class="rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-2.5 py-1.5 text-center font-mono text-[11px] font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer">
+              ${sTime} آزاد
+            </button>
+          `);
+        }
+      }
+
+      return `
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/85 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-white">${c.name} — تاریخ ${dateStr}</h4>
+            <span class="text-xs text-sky-300 font-bold">نیم‌ساعت: ${formatToman(c.halfHourlyRate)} | ساعتی: ${formatToman(c.hourlyRate)}</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-1.5">
+            ${slotsHtml.join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // --- احراز هویت سخت‌گیرانه (بدون ورود سریع + تطابق یک‌به‌یک نام کاربری و شماره تلفن) ---
+  function handleStartCustomerAuth(e) {
+    e.preventDefault();
+    const phone = normalizePhone(document.getElementById('authPhone').value);
+    const username = document.getElementById('authUsername').value.trim();
+    const rawUserCode = document.getElementById('authUserCode').value.trim();
+
+    if (!/^09\d{9}$/.test(phone)) {
+      return showToast('شماره تلفن ۱۱ رقمی معتبر (مثل 09123456789) وارد کنید.', 'error');
+    }
+    if (!username || username.length < 3) {
+      return showToast('نام کاربری اختصاصی خود را (حداقل ۳ کاراکتر) وارد کنید.', 'error');
+    }
+
+    const users = appState.registeredUsers || {};
+    const existingByPhone = users[phone];
+    const existingByUsername = Object.values(users).find(
+      u => (u.username || '').toLowerCase() === username.toLowerCase()
+    );
+
+    // جلوگیری از انتخاب نام کاربری شخص دیگر با شماره جدید
+    if (existingByUsername && existingByUsername.phone !== phone) {
+      return showToast('این نام کاربری قبلاً توسط شخص دیگری انتخاب شده است؛ لطفاً نام کاربری دیگری وارد کنید.', 'error');
+    }
+
+    // اگر شماره تلفن قبلاً ثبت شده، باید دقیقاً همان نام کاربری ثبت‌شده وارد شود
+    if (existingByPhone) {
+      if ((existingByPhone.username || '').toLowerCase() !== username.toLowerCase()) {
+        return showToast('این شماره تلفن قبلاً ثبت شده ولی نام کاربری واردشده با آن مطابقت ندارد. دقیقاً همان نام کاربری زمان ثبت‌نام را وارد کنید.', 'error');
+      }
+      appState.activeUserPhone = phone;
+      saveState();
+      renderAll();
+      return showToast(`خوش آمدید ${existingByPhone.username}! ورود به حساب انجام شد.`, 'success');
+    }
+
+    const userCode = rawUserCode || ('C-' + phone.slice(-4));
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    pendingOtpData = { phone, username, userCode, code };
+    document.getElementById('demoOtpDisplay').textContent = code;
+    document.getElementById('otpCodeInput').value = '';
+    document.getElementById('otpVerifyBox').classList.remove('hidden');
+    showToast('کد تایید ۶ رقمی اولیه صادر شد.', 'info');
+  }
+
+  function handleVerifyInitialOtp() {
+    const entered = document.getElementById('otpCodeInput').value.trim();
+    if (!pendingOtpData) return;
+    if (entered !== pendingOtpData.code) {
+      return showToast('کد تایید اشتباه است.', 'error');
+    }
+
+    appState.registeredUsers[pendingOtpData.phone] = {
+      phone: pendingOtpData.phone,
+      username: pendingOtpData.username,
+      userCode: pendingOtpData.userCode,
+      walletBalance: 0,
+      verified: true,
+      createdAt: new Date().toLocaleString('fa-IR'),
+      createdAtTs: Date.now()
+    };
+    appState.activeUserPhone = pendingOtpData.phone;
+    pendingOtpData = null;
+    document.getElementById('otpVerifyBox').classList.add('hidden');
+    saveState();
+    renderAll();
+    showToast('حساب کاربری اختصاصی شما تایید و ثبت شد.', 'success');
+  }
+
+  function cancelOtpBox() {
+    pendingOtpData = null;
+    document.getElementById('otpVerifyBox').classList.add('hidden');
+  }
+
+  function logoutCustomer() {
+    appState.activeUserPhone = null;
+    document.getElementById('authPhone').value = '';
+    document.getElementById('authUsername').value = '';
+    document.getElementById('authUserCode').value = '';
+    saveState();
+    renderAll();
+    showToast('از حساب کاربری خارج شدید.', 'info');
+  }
+
+  function copyCardNumber() {
+    const cardOnly = (appState.settings.cardInfo || '').match(/[\d-]{12,24}/)?.[0] || appState.settings.cardInfo;
+    navigator.clipboard?.writeText(cardOnly).catch(() => {});
+    showToast(`شماره کارت کپی شد: ${cardOnly}`, 'success');
+  }
+
+  // --- بسته‌های ویژه، محاسبه فاکتور و ثبت رزرو ---
   function selectSpecialPackage(pkgId) {
+    const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
+    if (!activeUser) {
+      scrollToAuth();
+      return showToast('ابتدا نام کاربری و شماره تلفن خود را وارد کنید.', 'error');
+    }
     const pkg = appState.specialPackages.find(p => p.id === pkgId);
     if (!pkg) return;
 
     selectedPackageId = pkg.id;
-    document.getElementById('bookingHours').value = pkg.hours;
+    document.getElementById('bookingHours').value = String(pkg.hours);
 
     const currentConsoleId = document.getElementById('bookingConsoleSelect').value;
     const currentConsole = appState.consoles.find(c => c.id === currentConsoleId);
@@ -842,9 +1332,7 @@
 
     if (!currentAllowed.includes(Number(pkg.controllers))) {
       const compatible = appState.consoles.find(c => (c.allowedControllers || [1]).includes(Number(pkg.controllers)));
-      if (compatible) {
-        document.getElementById('bookingConsoleSelect').value = compatible.id;
-      }
+      if (compatible) document.getElementById('bookingConsoleSelect').value = compatible.id;
     }
 
     onBookingConsoleChange(Number(pkg.controllers));
@@ -870,92 +1358,6 @@
     calculateBookingSummary();
   }
 
-  // --- احراز هویت مشتری ---
-  function handlePhoneLookup() {
-    const phone = normalizePhone(document.getElementById('authPhone').value);
-    const hint = document.getElementById('returningUserHint');
-    const user = appState.registeredUsers?.[phone];
-    if (user) {
-      hint.classList.remove('hidden');
-      if (!document.getElementById('authUsername').value) {
-        document.getElementById('authUsername').value = user.username || '';
-      }
-      if (!document.getElementById('authUserCode').value) {
-        document.getElementById('authUserCode').value = user.userCode || '';
-      }
-    } else {
-      hint.classList.add('hidden');
-    }
-  }
-
-  function handleStartCustomerAuth(e) {
-    e.preventDefault();
-    const phone = normalizePhone(document.getElementById('authPhone').value);
-    const username = document.getElementById('authUsername').value.trim();
-    const rawUserCode = document.getElementById('authUserCode').value.trim();
-
-    if (!/^09\d{9}$/.test(phone)) {
-      return showToast('شماره تلفن ۱۱ رقمی معتبر (مثل 09123456789) وارد کنید.', 'error');
-    }
-    if (!username) {
-      return showToast('نام کاربری الزامی است.', 'error');
-    }
-
-    const existing = appState.registeredUsers?.[phone];
-    const userCode = rawUserCode || existing?.userCode || ('C-' + phone.slice(-4));
-
-    if (existing && existing.verified) {
-      appState.registeredUsers[phone] = { ...existing, username, userCode };
-      appState.activeUserPhone = phone;
-      saveState();
-      renderAll();
-      showToast(`خوش آمدید ${username}! مستقیم وارد حساب شدید.`, 'success');
-      return;
-    }
-
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    pendingOtpData = { phone, username, userCode, code };
-    document.getElementById('demoOtpDisplay').textContent = code;
-    document.getElementById('otpCodeInput').value = '';
-    document.getElementById('otpVerifyBox').classList.remove('hidden');
-    showToast('کد تایید اولیه ایجاد شد.', 'info');
-  }
-
-  function handleVerifyInitialOtp() {
-    const entered = document.getElementById('otpCodeInput').value.trim();
-    if (!pendingOtpData) return;
-    if (entered !== pendingOtpData.code) {
-      return showToast('کد تایید اشتباه است.', 'error');
-    }
-
-    appState.registeredUsers[pendingOtpData.phone] = {
-      phone: pendingOtpData.phone,
-      username: pendingOtpData.username,
-      userCode: pendingOtpData.userCode,
-      verified: true,
-      createdAt: new Date().toISOString()
-    };
-    appState.activeUserPhone = pendingOtpData.phone;
-    pendingOtpData = null;
-    document.getElementById('otpVerifyBox').classList.add('hidden');
-    saveState();
-    renderAll();
-    showToast('شماره و حساب کاربری شما با موفقیت تایید و ذخیره شد.', 'success');
-  }
-
-  function cancelOtpBox() {
-    pendingOtpData = null;
-    document.getElementById('otpVerifyBox').classList.add('hidden');
-  }
-
-  function logoutCustomer() {
-    appState.activeUserPhone = null;
-    saveState();
-    renderAll();
-    showToast('از حساب کاربری خارج شدید؛ شماره شما در سیستم محفوظ است.', 'info');
-  }
-
-  // --- رزرو و کد تخفیف ---
   function onBookingConsoleChange(preferredControllers = null) {
     const consoleId = document.getElementById('bookingConsoleSelect').value;
     const c = appState.consoles.find(item => item.id === consoleId);
@@ -966,14 +1368,10 @@
     const allowed = Array.isArray(c.allowedControllers) && c.allowedControllers.length ? c.allowedControllers : [1];
     modeInfo.textContent = `${c.playerMode} | دسته‌های مجاز: ${allowed.join('، ')}`;
 
-    ctrlSelect.innerHTML = allowed
-      .map(n => `<option value="${n}">${n} دسته</option>`)
-      .join('');
-
+    ctrlSelect.innerHTML = allowed.map(n => `<option value="${n}">${n} دسته</option>`).join('');
     if (preferredControllers && allowed.includes(preferredControllers)) {
       ctrlSelect.value = String(preferredControllers);
     }
-
     handleManualBookingChange();
   }
 
@@ -1012,16 +1410,10 @@
     const c = appState.consoles.find(item => item.id === consoleId);
     const controllers = parseInt(document.getElementById('bookingControllersSelect').value || '1', 10);
     const hours = Math.max(0.5, parseFloat(document.getElementById('bookingHours').value || '1'));
-
-    const hourlyRate = Number(c?.hourlyRate || 0);
-    const extraFeePerController = Number(appState.settings.extraControllerFee || 0);
-    const extraControllersCount = Math.max(0, controllers - 1);
-    const extraTotal = extraControllersCount * extraFeePerController * hours;
-
     const pkg = selectedPackageId ? appState.specialPackages.find(p => p.id === selectedPackageId) : null;
-    const baseTotal = pkg
-      ? Number(pkg.price || 0)
-      : Math.round(hourlyRate * hours + extraTotal);
+
+    const { extraTotal, totalRaw } = computeRawBookingCost(c, controllers, hours, pkg);
+    const baseTotal = totalRaw;
 
     let discount = 0;
     if (activePromoResult) {
@@ -1031,7 +1423,11 @@
       discount = Math.min(discount, baseTotal);
     }
 
-    const finalTotal = Math.max(0, baseTotal - discount);
+    const afterDiscount = Math.max(0, baseTotal - discount);
+    const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
+    const walletAvail = Number(activeUser?.walletBalance || 0);
+    const walletUsed = Math.min(walletAvail, afterDiscount);
+    const finalTotal = Math.max(0, afterDiscount - walletUsed);
 
     const banner = document.getElementById('selectedPackageBanner');
     const clearPkgBtn = document.getElementById('clearSelectedPackageBtn');
@@ -1051,27 +1447,75 @@
       document.getElementById('sumExtraController').textContent = formatToman(extraTotal);
     }
 
-    document.getElementById('sumHourlyRate').textContent = formatToman(hourlyRate);
+    const walletRow = document.getElementById('walletDeductionRow');
+    if (walletUsed > 0) {
+      walletRow.classList.remove('hidden');
+      document.getElementById('sumWalletUsed').textContent = formatToman(walletUsed);
+    } else {
+      walletRow.classList.add('hidden');
+    }
+
+    document.getElementById('sumHourlyRate').textContent = formatToman(c?.hourlyRate || 0);
+    document.getElementById('sumHalfHourlyRate').textContent = formatToman(c?.halfHourlyRate ?? 100000);
     document.getElementById('sumBaseTotal').textContent = formatToman(baseTotal);
     document.getElementById('sumDiscount').textContent = formatToman(discount);
     document.getElementById('sumFinalTotal').textContent = formatToman(finalTotal);
 
-    return { c, pkg, controllers, hours, baseTotal, discount, finalTotal };
+    updateConflictBanner();
+    return { c, pkg, controllers, hours, baseTotal, discount, walletUsed, finalTotal, totalPaidValue: afterDiscount };
   }
 
-  function handleBookingSubmit(e) {
+  function readImageOptimized(file) {
+    return new Promise(resolve => {
+      if (!file) return resolve(null);
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1000;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => resolve(ev.target.result);
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleBookingSubmit(e) {
     e.preventDefault();
     const activeUser = appState.registeredUsers?.[appState.activeUserPhone];
     if (!activeUser) {
-      return showToast('ابتدا وارد حساب کاربری خود شوید.', 'error');
+      scrollToAuth();
+      return showToast('ابتدا نام کاربری و شماره تلفن خود را وارد کنید.', 'error');
     }
 
-    const { c, pkg, controllers, hours, baseTotal, discount, finalTotal } = calculateBookingSummary();
+    const { c, pkg, controllers, hours, baseTotal, discount, walletUsed, finalTotal, totalPaidValue } = calculateBookingSummary();
     if (!c) return showToast('سیستمی انتخاب نشده است.', 'error');
 
-    const selectedGames = Array.from(document.querySelectorAll('input[name="bookingGameOpt"]:checked')).map(el => el.value);
-    const dateStr = `${document.getElementById('jalaliYear').value}/${document.getElementById('jalaliMonth').selectedOptions[0].text}/${document.getElementById('jalaliDay').value}`;
+    const dateStr = getSelectedDateStr();
     const startTime = document.getElementById('bookingStartTime').value;
+
+    const conflict = findSlotConflict(c.id, dateStr, startTime, hours);
+    if (conflict) {
+      document.getElementById('conflictWarningBox').scrollIntoView({ behavior: 'smooth' });
+      return showToast('این بازه زمانی روی این سیستم رزرو است؛ از پیشنهادهای جایگزین استفاده کنید.', 'error');
+    }
+
+    const fileInput = document.getElementById('receiptFileInput');
+    const receiptDataUrl = await readImageOptimized(fileInput.files?.[0]);
+
+    if (walletUsed > 0) {
+      appState.registeredUsers[activeUser.phone].walletBalance = Math.max(0, Number(activeUser.walletBalance || 0) - walletUsed);
+    }
+
+    const selectedGames = Array.from(document.querySelectorAll('input[name="bookingGameOpt"]:checked')).map(el => el.value);
 
     appState.bookings.unshift({
       id: 'b-' + Date.now(),
@@ -1089,18 +1533,451 @@
       promoCode: activePromoResult ? activePromoResult.code : null,
       baseTotal,
       discount,
+      walletUsed,
       finalTotal,
-      createdAt: new Date().toLocaleString('fa-IR')
+      paidCredit: totalPaidValue,
+      receiptDataUrl,
+      status: 'pending',
+      editRequest: null,
+      createdAt: new Date().toLocaleString('fa-IR'),
+      createdAtTs: Date.now()
     });
 
+    fileInput.value = '';
     selectedPackageId = null;
     clearPromoCode();
     saveState();
     renderAll();
-    showToast('رزرو و پرداخت شما در حساب کاربری ثبت شد.', 'success');
+    showToast('رزرو ثبت شد و در وضعیت «در انتظار تایید مدیریت» قرار گرفت.', 'success');
   }
 
-  // --- پیشخوان مدیریت مجزا و نیازمند ورود مجدد پس از خروج ---
+  // --- ویرایش دو مرحله‌ای رزرو توسط مشتری و مدیریت ---
+  function openEditBookingModal(bookingId) {
+    const b = appState.bookings.find(item => item.id === bookingId);
+    if (!b) return;
+    document.getElementById('editReqBookingId').value = b.id;
+    document.getElementById('editReqConsole').innerHTML = appState.consoles
+      .map(c => `<option value="${c.id}" ${c.id === b.consoleId ? 'selected' : ''}>${c.name}</option>`)
+      .join('');
+    document.getElementById('editReqStartTime').value = b.startTime;
+    document.getElementById('editReqHours').value = String(b.hours);
+
+    const parts = (b.dateStr || '').split('/');
+    if (parts.length === 3) {
+      document.getElementById('editReqYear').value = parts[0];
+      const mIdx = JALALI_MONTHS.indexOf(parts[1]);
+      if (mIdx >= 0) document.getElementById('editReqMonth').value = String(mIdx + 1);
+      document.getElementById('editReqDay').value = parts[2];
+    }
+
+    document.getElementById('editBookingModal').classList.remove('hidden');
+    document.getElementById('editBookingModal').classList.add('flex');
+  }
+
+  function closeEditBookingModal() {
+    document.getElementById('editBookingModal').classList.add('hidden');
+    document.getElementById('editBookingModal').classList.remove('flex');
+  }
+
+  function submitBookingEditRequest(e) {
+    e.preventDefault();
+    const bId = document.getElementById('editReqBookingId').value;
+    const b = appState.bookings.find(item => item.id === bId);
+    if (!b) return;
+
+    const newConsoleId = document.getElementById('editReqConsole').value;
+    const newConsole = appState.consoles.find(c => c.id === newConsoleId);
+    const newDateStr = getSelectedDateStr('editReqDay', 'editReqMonth', 'editReqYear');
+    const newStartTime = document.getElementById('editReqStartTime').value;
+    const newHours = parseFloat(document.getElementById('editReqHours').value || '1');
+
+    const conflict = findSlotConflict(newConsoleId, newDateStr, newStartTime, newHours, b.id);
+    if (conflict) {
+      return showToast('بازه یا سیستم جدید انتخاب‌شده تداخل دارد و قبلاً رزرو شده است.', 'error');
+    }
+
+    const { totalRaw: newCost } = computeRawBookingCost(newConsole, b.controllers, newHours, null);
+    const oldPaid = Number(b.paidCredit ?? b.finalTotal ?? 0);
+    const diff = newCost - oldPaid;
+
+    b.editRequest = {
+      status: diff > 0 ? 'pending_admin_initial' : 'pending_admin_confirm',
+      newConsoleId,
+      newConsoleName: newConsole?.name || b.consoleName,
+      newDateStr,
+      newStartTime,
+      newHours,
+      newCost,
+      diffAmount: diff,
+      extraReceiptUrl: null,
+      adminNote: ''
+    };
+
+    closeEditBookingModal();
+    saveState();
+    renderAll();
+    showToast('درخواست ویرایش تایم به پیشخوان مدیریت ارسال شد.', 'success');
+  }
+
+  async function submitExtraEditReceipt(bookingId) {
+    const b = appState.bookings.find(item => item.id === bookingId);
+    if (!b || !b.editRequest) return;
+    const input = document.getElementById(`extraReceiptInput-${bookingId}`);
+    const dataUrl = await readImageOptimized(input?.files?.[0]);
+    if (!dataUrl) {
+      return showToast('لطفاً تصویر رسید پرداخت مابه‌التفاوت را انتخاب کنید.', 'error');
+    }
+    b.editRequest.extraReceiptUrl = dataUrl;
+    b.editRequest.status = 'pending_admin_final';
+    saveState();
+    renderAll();
+    showToast('رسید پرداخت مابه‌التفاوت ارسال شد؛ منتظر تایید نهایی مدیریت.', 'success');
+  }
+
+  function adminHandleEditRequest(bookingId, action) {
+    const b = appState.bookings.find(item => item.id === bookingId);
+    if (!b || !b.editRequest) return;
+    const req = b.editRequest;
+
+    if (action === 'reject') {
+      req.status = 'rejected';
+      req.adminNote = 'درخواست ویرایش تایم توسط مدیریت رد شد و رزرو قبلی بدون تغییر باقی ماند.';
+      saveState();
+      renderAll();
+      return showToast('درخواست ویرایش رد شد و پیام به مشتری اعلام گردید.', 'info');
+    }
+
+    if (action === 'approve_initial_extra') {
+      req.status = 'awaiting_customer_payment';
+      saveState();
+      renderAll();
+      return showToast('تایید اولیه انجام شد؛ شماره کارت پرداخت مابه‌التفاوت برای مشتری نمایش داده شد.', 'success');
+    }
+
+    // تایید نهایی (برای کاهش تایم، هم‌زمان یا افزایش تایم پس از پرداخت)
+    const conflict = findSlotConflict(req.newConsoleId, req.newDateStr, req.newStartTime, req.newHours, b.id);
+    if (conflict) {
+      return showToast('بازه جدید در حال حاضر با رزرو دیگری تداخل پیدا کرده است.', 'error');
+    }
+
+    if (req.diffAmount < 0) {
+      const refundToWallet = Math.abs(req.diffAmount);
+      if (appState.registeredUsers[b.userPhone]) {
+        appState.registeredUsers[b.userPhone].walletBalance =
+          Number(appState.registeredUsers[b.userPhone].walletBalance || 0) + refundToWallet;
+      }
+    }
+
+    b.consoleId = req.newConsoleId;
+    b.consoleName = req.newConsoleName;
+    b.dateStr = req.newDateStr;
+    b.startTime = req.newStartTime;
+    b.hours = req.newHours;
+    b.paidCredit = req.newCost;
+    if (req.diffAmount > 0) {
+      b.finalTotal = Number(b.finalTotal || 0) + req.diffAmount;
+    }
+    req.status = 'approved';
+    req.adminNote = req.diffAmount < 0
+      ? `ویرایش تایید شد و ${formatToman(Math.abs(req.diffAmount))} به کیف پول شما اضافه شد.`
+      : 'ویرایش تایم با موفقیت توسط مدیریت تایید و ثبت شد.';
+
+    saveState();
+    renderAll();
+    showToast('ویرایش تایم رزرو با موفقیت تایید و اعمال شد.', 'success');
+  }
+
+  function setBookingStatus(bookingId, status) {
+    const b = appState.bookings.find(item => item.id === bookingId);
+    if (!b) return;
+    b.status = status;
+    saveState();
+    renderAll();
+    showToast('وضعیت رزرو به‌روزرسانی شد.', 'success');
+  }
+
+  // --- نمایش رسید با زوم و ذخیره در گالری ---
+  function openReceiptViewer(dataUrl) {
+    if (!dataUrl) return;
+    receiptZoomed = false;
+    const img = document.getElementById('receiptViewerImg');
+    img.src = dataUrl;
+    img.style.transform = 'scale(1)';
+    document.getElementById('downloadReceiptBtn').href = dataUrl;
+    document.getElementById('receiptViewerModal').classList.remove('hidden');
+    document.getElementById('receiptViewerModal').classList.add('flex');
+  }
+
+  function toggleReceiptZoom() {
+    receiptZoomed = !receiptZoomed;
+    const img = document.getElementById('receiptViewerImg');
+    img.style.transform = receiptZoomed ? 'scale(1.85)' : 'scale(1)';
+  }
+
+  function closeReceiptViewer() {
+    document.getElementById('receiptViewerModal').classList.add('hidden');
+    document.getElementById('receiptViewerModal').classList.remove('flex');
+  }
+
+  // --- گزارش کارکرد، ساعت اوج، لیست کامل کاربران و بک‌آپ‌گیری مدیریت ---
+  function switchAdminTab(tab) {
+    document.querySelectorAll('[data-admin-block]').forEach(el => {
+      if (tab === 'all') {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.toggle('hidden', el.getAttribute('data-admin-block') !== tab);
+      }
+    });
+  }
+
+  function renderAdminReports() {
+    const period = document.getElementById('reportPeriodSelect')?.value || 'all';
+    const customBox = document.getElementById('customReportRangeBox');
+    if (customBox) customBox.classList.toggle('hidden', period !== 'custom');
+
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+    const startInput = document.getElementById('reportStartDate')?.value;
+    const endInput = document.getElementById('reportEndDate')?.value;
+
+    const filtered = appState.bookings.filter(b => {
+      if (b.status === 'rejected') return false;
+      const ts = Number(b.createdAtTs || now);
+      if (period === 'daily') return now - ts <= dayMs;
+      if (period === 'weekly') return now - ts <= 7 * dayMs;
+      if (period === 'monthly') return now - ts <= 30 * dayMs;
+      if (period === 'yearly') return now - ts <= 365 * dayMs;
+      if (period === 'custom' && (startInput || endInput)) {
+        const sTs = startInput ? new Date(startInput + 'T00:00:00').getTime() : 0;
+        const eTs = endInput ? new Date(endInput + 'T23:59:59').getTime() : Infinity;
+        return ts >= sTs && ts <= eTs;
+      }
+      return true;
+    });
+
+    const totalRevenue = filtered.reduce((acc, b) => acc + Number(b.paidCredit ?? b.finalTotal ?? 0), 0);
+    const totalHours = filtered.reduce((acc, b) => acc + Number(b.hours || 0), 0);
+
+    const hourCounts = {};
+    filtered.forEach(b => {
+      const h = (b.startTime || '00:00').split(':')[0] + ':00';
+      hourCounts[h] = (hourCounts[h] || 0) + 1;
+    });
+    const peakEntry = Object.entries(hourCounts).sort((a, b) => b[1] - a[1])[0];
+    const peakText = peakEntry ? `ساعت ${peakEntry[0]} (${peakEntry[1]} رزرو)` : 'ثبت نشده';
+
+    document.getElementById('reportStatsCards').innerHTML = `
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+        <div class="text-xs text-slate-400">تعداد رزروهای فعال/تاییدشده</div>
+        <div class="mt-1 text-xl font-black text-white">${filtered.length.toLocaleString('fa-IR')} رزرو</div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+        <div class="text-xs text-slate-400">مجموع درآمد کارکرد</div>
+        <div class="mt-1 text-xl font-black text-emerald-400">${formatToman(totalRevenue)}</div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+        <div class="text-xs text-slate-400">مجموع ساعات بازی</div>
+        <div class="mt-1 text-xl font-black text-sky-300">${totalHours.toLocaleString('fa-IR')} ساعت</div>
+      </div>
+      <div class="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4">
+        <div class="text-xs text-amber-200">پرترافیک‌ترین ساعت حضور مشتری</div>
+        <div class="mt-1 text-lg font-black text-amber-300">${peakText}</div>
+      </div>
+    `;
+  }
+
+  function renderAdminUsersList() {
+    const query = (document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
+    const sortMode = document.getElementById('userSortSelect')?.value || 'newest';
+
+    const usersArr = Object.values(appState.registeredUsers || {}).map(u => {
+      const userBookings = appState.bookings.filter(b => b.userPhone === u.phone && b.status !== 'rejected');
+      const totalPaid = userBookings.reduce((sum, b) => sum + Number(b.paidCredit ?? b.finalTotal ?? 0), 0);
+      const totalHours = userBookings.reduce((sum, b) => sum + Number(b.hours || 0), 0);
+      const maxHoursBooking = [...userBookings].sort((a, b) => Number(b.hours) - Number(a.hours))[0];
+      const latestBooking = userBookings[0];
+      const avgPaid = userBookings.length ? Math.round(totalPaid / userBookings.length) : 0;
+
+      return {
+        ...u,
+        bookingsCount: userBookings.length,
+        totalPaid,
+        totalHours,
+        avgPaid,
+        maxHoursText: maxHoursBooking ? `${maxHoursBooking.hours} ساعت (${maxHoursBooking.dateStr})` : 'ندارد',
+        lastPresenceText: latestBooking ? `${latestBooking.dateStr} ساعت ${latestBooking.startTime}` : 'هنوز حضوری نداشته'
+      };
+    }).filter(u =>
+      !query ||
+      (u.username || '').toLowerCase().includes(query) ||
+      (u.phone || '').includes(query) ||
+      (u.userCode || '').toLowerCase().includes(query)
+    );
+
+    if (sortMode === 'topPaid') usersArr.sort((a, b) => b.totalPaid - a.totalPaid);
+    else if (sortMode === 'topHours') usersArr.sort((a, b) => b.totalHours - a.totalHours);
+    else usersArr.sort((a, b) => Number(b.createdAtTs || 0) - Number(a.createdAtTs || 0));
+
+    document.getElementById('adminFullUsersGrid').innerHTML = usersArr.length
+      ? usersArr.map(u => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <div>
+              <span class="text-sm font-black text-white">${u.username}</span>
+              <span class="mr-1 rounded bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] text-sky-300">${u.userCode}</span>
+            </div>
+            <span class="font-mono font-bold text-amber-300" dir="ltr">${u.phone}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-slate-300">
+            <div>زمان ثبت‌نام: <strong class="text-white">${u.createdAt || '-'}</strong></div>
+            <div>تعداد رزروها: <strong class="text-sky-300">${u.bookingsCount} بار</strong></div>
+            <div>پرداخت کل: <strong class="text-emerald-400">${formatToman(u.totalPaid)}</strong></div>
+            <div>میانگین هر رزرو: <strong class="text-white">${formatToman(u.avgPaid)}</strong></div>
+            <div>موجودی کیف پول: <strong class="text-amber-300">${formatToman(u.walletBalance || 0)}</strong></div>
+            <div>مجموع ساعات حضور: <strong class="text-white">${u.totalHours} ساعت</strong></div>
+            <div>بیشترین تایم حضور: <strong class="text-white">${u.maxHoursText}</strong></div>
+            <div>آخرین تاریخ حضور: <strong class="text-white">${u.lastPresenceText}</strong></div>
+          </div>
+        </div>
+      `).join('')
+      : `<div class="text-xs text-slate-400">کاربری با این مشخصات یافت نشد.</div>`;
+  }
+
+  function exportBackupFile() {
+    appState.settings.lastBackupAt = new Date().toLocaleString('fa-IR');
+    saveState();
+    renderAll();
+
+    const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ps5-club-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('فایل بکاپ کامل اطلاعات کلاب دانلود شد.', 'success');
+  }
+
+  function importBackupFile(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || !parsed.settings || !Array.isArray(parsed.consoles)) {
+          return showToast('فایل بکاپ معتبر نیست.', 'error');
+        }
+        appState = parsed;
+        saveState();
+        renderAll();
+        showToast('اطلاعات از فایل بکاپ با موفقیت بازیابی شد.', 'success');
+      } catch {
+        showToast('خطا در خواندن فایل بکاپ.', 'error');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  // --- QR کد و اشتراک‌گذاری (بدون تغییر) ---
+  function renderAdminQrAndShare() {
+    const qrContainer = document.getElementById('adminQrCanvas');
+    if (!qrContainer) return;
+
+    const url = (appState.settings.websiteUrl || DEFAULT_WEBSITE_URL).trim();
+    const clubName = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
+    const shareBundle = `${clubName}\nرزرو آنلاین و مشاهده میزها و بسته‌های ویژه:\n${url}`;
+
+    qrContainer.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrContainer, {
+        text: url,
+        width: 184,
+        height: 184,
+        colorDark: '#020617',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    document.getElementById('adminQrLinkText').textContent = url;
+    const urlInput = document.getElementById('qrWebsiteUrlInput');
+    if (document.activeElement !== urlInput) urlInput.value = url;
+
+    const captionEl = document.getElementById('shareCaptionText');
+    if (document.activeElement !== captionEl) captionEl.value = shareBundle;
+
+    document.getElementById('shareTelegramBtn').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(clubName)}`;
+    document.getElementById('shareWhatsAppBtn').href = `https://wa.me/?text=${encodeURIComponent(shareBundle)}`;
+  }
+
+  function updateQrCodeUrl() {
+    const newUrl = document.getElementById('qrWebsiteUrlInput').value.trim();
+    if (!newUrl) return showToast('آدرس وب‌سایت را وارد کنید.', 'error');
+    appState.settings.websiteUrl = newUrl;
+    const clubName = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
+    document.getElementById('shareCaptionText').value = `${clubName}\nرزرو آنلاین و مشاهده میزها و بسته‌های ویژه:\n${newUrl}`;
+    saveState();
+    renderAdminQrAndShare();
+    showToast('QR کد و لینک اشتراک‌گذاری به‌روزرسانی شد.', 'success');
+  }
+
+  function getQrDataUrl() {
+    const canvas = document.querySelector('#adminQrCanvas canvas');
+    if (canvas) return canvas.toDataURL('image/png');
+    const img = document.querySelector('#adminQrCanvas img');
+    return img ? img.src : null;
+  }
+
+  async function shareInApp() {
+    const url = (appState.settings.websiteUrl || DEFAULT_WEBSITE_URL).trim();
+    const title = appState.settings.clubTitle || 'کلاپ گیمینگ PS5';
+    const text = document.getElementById('shareCaptionText').value.trim() || `${title}\n${url}`;
+
+    try {
+      const qrDataUrl = getQrDataUrl();
+      if (navigator.share && qrDataUrl) {
+        const res = await fetch(qrDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], 'ps5-club-qr.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title, text, url, files: [file] });
+          return;
+        }
+      }
+      if (navigator.share) {
+        await navigator.share({ title, text, url });
+        return;
+      }
+      await copyShareBundle();
+    } catch (err) {
+      if (err && err.name !== 'AbortError') copyShareBundle();
+    }
+  }
+
+  async function copyShareBundle() {
+    const text = document.getElementById('shareCaptionText').value.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('متن و لینک وب‌سایت کپی شد.', 'success');
+    } catch {
+      showToast('متن و لینک آماده کپی است.', 'info');
+    }
+  }
+
+  function downloadQrImage() {
+    const dataUrl = getQrDataUrl();
+    if (!dataUrl) return showToast('تصویر QR آماده نیست.', 'error');
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = 'ps5-club-qrcode.png';
+    link.click();
+    showToast('تصویر QR کد دانلود شد.', 'success');
+  }
+
+  // --- ورود/خروج مدیر و CRUD بسته‌ها، سیستم‌ها، بازی‌ها و کدهای تخفیف ---
   function openAdminGate() {
     isAdminAuthenticated = false;
     document.getElementById('adminUserInput').value = '';
@@ -1132,14 +2009,11 @@
 
   function logoutAdmin() {
     isAdminAuthenticated = false;
-    document.getElementById('adminUserInput').value = '';
-    document.getElementById('adminPassInput').value = '';
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    showToast('از پیشخوان مدیریت خارج شدید؛ برای ورود مجدد نام کاربری و رمز عبور لازم است.', 'info');
+    showToast('از پیشخوان مدیریت خارج شدید.', 'info');
   }
 
-  // --- ویرایش، افزودن و حذف بسته‌های ویژه در مدیریت ---
   function handleSavePackage(e) {
     e.preventDefault();
     const editId = document.getElementById('editPackageId').value;
@@ -1155,17 +2029,9 @@
       );
       showToast('بسته تخفیف ویژه ویرایش شد.', 'success');
     } else {
-      appState.specialPackages.push({
-        id: 'pkg-' + Date.now(),
-        title,
-        controllers,
-        hours,
-        price,
-        badge
-      });
+      appState.specialPackages.push({ id: 'pkg-' + Date.now(), title, controllers, hours, price, badge });
       showToast('بسته تخفیف ویژه جدید اضافه شد.', 'success');
     }
-
     resetPackageForm();
     saveState();
     renderAll();
@@ -1187,7 +2053,6 @@
     appState.specialPackages = appState.specialPackages.filter(p => p.id !== id);
     saveState();
     renderAll();
-    showToast('بسته تخفیف ویژه حذف شد.', 'info');
   }
 
   function resetPackageForm() {
@@ -1203,6 +2068,7 @@
     e.preventDefault();
     const editId = document.getElementById('editConsoleId').value;
     const name = document.getElementById('consoleName').value.trim();
+    const halfHourlyRate = Number(document.getElementById('consoleHalfHourlyRate').value || 0);
     const hourlyRate = Number(document.getElementById('consoleHourlyRate').value || 0);
     const playerMode = document.getElementById('consolePlayerMode').value;
     const status = document.getElementById('consoleStatus').value;
@@ -1216,13 +2082,14 @@
 
     if (editId) {
       appState.consoles = appState.consoles.map(c => c.id === editId
-        ? { ...c, name, hourlyRate, playerMode, status, specs, games, allowedControllers: finalAllowed }
+        ? { ...c, name, halfHourlyRate, hourlyRate, playerMode, status, specs, games, allowedControllers: finalAllowed }
         : c);
-      showToast('مشخصات سیستم ویرایش شد.', 'success');
+      showToast('مشخصات و نرخ‌های سیستم ویرایش شد.', 'success');
     } else {
       appState.consoles.push({
         id: 'c-' + Date.now(),
         name,
+        halfHourlyRate,
         hourlyRate,
         playerMode,
         status,
@@ -1243,6 +2110,7 @@
     if (!c) return;
     document.getElementById('editConsoleId').value = c.id;
     document.getElementById('consoleName').value = c.name;
+    document.getElementById('consoleHalfHourlyRate').value = c.halfHourlyRate ?? 100000;
     document.getElementById('consoleHourlyRate').value = c.hourlyRate;
     document.getElementById('consolePlayerMode').value = c.playerMode || 'چندحالته (۱ تا ۵ دسته)';
     document.getElementById('consoleStatus').value = c.status || 'free';
@@ -1259,15 +2127,15 @@
     appState.consoles = appState.consoles.filter(c => c.id !== id);
     saveState();
     renderAll();
-    showToast('سیستم حذف شد.', 'info');
   }
 
   function resetConsoleForm() {
     document.getElementById('editConsoleId').value = '';
     document.getElementById('adminConsoleForm').reset();
-    document.getElementById('consoleHourlyRate').value = 100000;
+    document.getElementById('consoleHalfHourlyRate').value = 100000;
+    document.getElementById('consoleHourlyRate').value = 150000;
     document.querySelectorAll('input[name="allowedControllerOpt"]').forEach(cb => {
-      cb.checked = ['1', '2'].includes(cb.value);
+      cb.checked = ['1', '2', '3', '4'].includes(cb.value);
     });
   }
 
@@ -1285,7 +2153,6 @@
       appState.games.push({ id: 'g-' + Date.now(), titleFa, titleEn, shortEn });
       showToast('بازی جدید اضافه شد.', 'success');
     }
-
     resetGameForm();
     saveState();
     renderAll();
@@ -1350,10 +2217,92 @@
     appState.settings.adminPassword = document.getElementById('setAdminPassword').value.trim();
     saveState();
     renderAll();
-    showToast('تمام تنظیمات کلاب، قیمت و حساب مدیریت ذخیره شد.', 'success');
+    showToast('تمام تنظیمات کلاب، نرخ دسته اضافه و حساب مدیریت ذخیره شد.', 'success');
   }
 
-  // --- رندر رابط کاربری ---
+  function renderAdminBookings() {
+    const q = (document.getElementById('bookingSearchInput')?.value || '').trim().toLowerCase();
+    const filter = document.getElementById('bookingStatusFilter')?.value || 'all';
+
+    const list = appState.bookings.filter(b => {
+      if (filter === 'edit_requested') {
+        if (!b.editRequest || ['approved', 'rejected'].includes(b.editRequest.status)) return false;
+      } else if (filter !== 'all' && (b.status || 'pending') !== filter) {
+        return false;
+      }
+      if (!q) return true;
+      return (b.username || '').toLowerCase().includes(q) ||
+        (b.userPhone || '').includes(q) ||
+        (b.consoleName || '').toLowerCase().includes(q);
+    });
+
+    const statusBadges = {
+      pending: '<span class="rounded-lg bg-amber-500/20 px-2 py-0.5 text-[11px] font-black text-amber-300">در انتظار تایید</span>',
+      approved: '<span class="rounded-lg bg-emerald-500/20 px-2 py-0.5 text-[11px] font-black text-emerald-300">تاییدشده</span>',
+      rejected: '<span class="rounded-lg bg-rose-500/20 px-2 py-0.5 text-[11px] font-black text-rose-300">ردشده</span>'
+    };
+
+    document.getElementById('adminBookingsList').innerHTML = list.length
+      ? list.map(b => {
+        const endT = minutesToTime(timeToMinutes(b.startTime) + Math.round(Number(b.hours) * 60));
+        const req = b.editRequest;
+        let editHtml = '';
+        if (req && !['approved', 'rejected'].includes(req.status)) {
+          editHtml = `
+            <div class="mt-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-3 space-y-2 text-xs">
+              <div class="font-black text-amber-300">درخواست ویرایش تایم از طرف مشتری:</div>
+              <div class="text-slate-200">
+                تغییر به <strong>${req.newConsoleName}</strong> — تاریخ <strong>${req.newDateStr}</strong> — ساعت <strong>${req.newStartTime}</strong> به مدت <strong>${req.newHours} ساعت</strong>
+                (${req.diffAmount > 0 ? `افزایش هزینه: ${formatToman(req.diffAmount)}` : req.diffAmount < 0 ? `کاهش و واریز به کیف پول: ${formatToman(Math.abs(req.diffAmount))}` : 'بدون تغییر مبلغ'})
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${req.status === 'pending_admin_initial'
+                  ? `<button type="button" onclick="adminHandleEditRequest('${b.id}', 'approve_initial_extra')" class="rounded-lg bg-amber-500 px-3 py-1 font-black text-slate-950 cursor-pointer">تایید اولیه و ارسال کارت مابه‌التفاوت</button>`
+                  : req.status === 'awaiting_customer_payment'
+                  ? `<span class="text-sky-300 font-bold">منتظر پرداخت مابه‌التفاوت و ارسال رسید توسط مشتری...</span>`
+                  : `<button type="button" onclick="adminHandleEditRequest('${b.id}', 'approve_final')" class="rounded-lg bg-emerald-500 px-3 py-1 font-black text-slate-950 cursor-pointer">تایید نهایی و ثبت ویرایش</button>`
+                }
+                ${req.extraReceiptUrl ? `<button type="button" onclick="openReceiptViewer('${req.extraReceiptUrl}')" class="rounded-lg bg-sky-500/20 px-3 py-1 font-bold text-sky-300 cursor-pointer">مشاهده رسید مابه‌التفاوت</button>` : ''}
+                <button type="button" onclick="adminHandleEditRequest('${b.id}', 'reject')" class="rounded-lg bg-rose-500/20 px-3 py-1 font-bold text-rose-300 cursor-pointer">مخالفت و رد ویرایش</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3.5 text-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-black text-white">${b.username}</span> (${b.userCode} — <span dir="ltr">${b.userPhone}</span>) |
+                <span class="text-sky-300 font-bold">${b.consoleName}</span>
+                ${b.packageTitle ? `<span class="text-amber-300"> [${b.packageTitle}]</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${statusBadges[b.status || 'pending']}
+                <span class="font-black text-emerald-400">${formatToman(b.paidCredit ?? b.finalTotal)}</span>
+              </div>
+            </div>
+            <div class="text-slate-400">
+              تاریخ: ${b.dateStr} | ساعت ${b.startTime} تا ${endT} (${b.hours} ساعت، ${b.controllers} دسته)
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setBookingStatus('${b.id}', 'approved')" class="rounded-lg bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer">تایید رزرو</button>
+                <button type="button" onclick="setBookingStatus('${b.id}', 'pending')" class="rounded-lg bg-amber-500/20 px-2.5 py-1 font-bold text-amber-300 cursor-pointer">در انتظار</button>
+                <button type="button" onclick="setBookingStatus('${b.id}', 'rejected')" class="rounded-lg bg-rose-500/20 px-2.5 py-1 font-bold text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer">رد کردن (آزادسازی تایم)</button>
+              </div>
+              ${b.receiptDataUrl
+                ? `<button type="button" onclick="openReceiptViewer('${b.receiptDataUrl}')" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-3 py-1 font-black text-sky-300 cursor-pointer">مشاهده / زوم / دانلود رسید</button>`
+                : `<span class="text-[11px] text-slate-500">بدون تصویر رسید</span>`}
+            </div>
+            ${editHtml}
+          </div>
+        `;
+      }).join('')
+      : `<div class="text-xs text-slate-400">رزروی مطابق فیلتر یافت نشد.</div>`;
+  }
+
+  // --- رندر کامل رابط کاربری ---
   function renderAll() {
     document.getElementById('clubTitleHeader').textContent = appState.settings.clubTitle;
     document.getElementById('pageTitle').textContent = appState.settings.clubTitle;
@@ -1377,8 +2326,10 @@
     const badge = document.getElementById('userBadge');
     const logoutBtn = document.getElementById('logoutUserBtn');
     const dashSection = document.getElementById('customerDashboardSection');
+    const lockedNotice = document.getElementById('bookingLockedNotice');
 
     if (activeUser && !isAdminAuthenticated) {
+      lockedNotice.classList.add('hidden');
       badge.classList.remove('hidden');
       badge.classList.add('inline-flex');
       badge.textContent = `${activeUser.username} (${activeUser.userCode}) — ${activeUser.phone}`;
@@ -1386,19 +2337,57 @@
       dashSection.classList.remove('hidden');
       document.getElementById('profileSummaryText').textContent =
         `نام کاربری: ${activeUser.username} | کد کاربری: ${activeUser.userCode} | شماره تلفن: ${activeUser.phone}`;
+      document.getElementById('userWalletBalanceText').textContent = formatToman(activeUser.walletBalance || 0);
+
+      const statusLabelsUser = {
+        pending: '<span class="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-300">در انتظار تایید</span>',
+        approved: '<span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">تاییدشده</span>',
+        rejected: '<span class="rounded bg-rose-500/20 px-2 py-0.5 text-[11px] font-bold text-rose-300">ردشده</span>'
+      };
 
       const myBookings = appState.bookings.filter(b => b.userPhone === activeUser.phone);
       document.getElementById('userBookingsList').innerHTML = myBookings.length
-        ? myBookings.map(b => `
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs space-y-1.5">
-            <div class="font-black text-white">${b.consoleName} ${b.packageTitle ? `<span class="text-amber-300">(${b.packageTitle})</span>` : ''}</div>
-            <div class="text-slate-400">تاریخ: ${b.dateStr} | ساعت: ${b.startTime} | ${b.hours} ساعت | ${b.controllers} دسته</div>
-            <div class="text-slate-400">بازی‌ها: ${(b.games || []).join('، ') || 'انتخاب نشده'}</div>
-            <div class="font-bold text-emerald-400">پرداختی نهایی: ${formatToman(b.finalTotal)} ${b.promoCode ? `(کد ${b.promoCode})` : ''}</div>
-          </div>
-        `).join('')
+        ? myBookings.map(b => {
+          const endT = minutesToTime(timeToMinutes(b.startTime) + Math.round(Number(b.hours) * 60));
+          const req = b.editRequest;
+          let editStatusBox = '';
+          if (req) {
+            if (req.status === 'awaiting_customer_payment') {
+              editStatusBox = `
+                <div class="mt-2 rounded-xl border border-amber-400/50 bg-amber-500/15 p-2.5 space-y-2">
+                  <div class="font-bold text-amber-200">تایید اولیه مدیریت انجام شد. مابه‌التفاوت: ${formatToman(req.diffAmount)}</div>
+                  <div class="font-mono text-[11px] text-sky-300" dir="ltr">${appState.settings.cardInfo}</div>
+                  <input id="extraReceiptInput-${b.id}" type="file" accept="image/*" class="w-full rounded bg-slate-900 px-2 py-1 text-[11px]" />
+                  <button type="button" onclick="submitExtraEditReceipt('${b.id}')" class="w-full rounded-lg bg-emerald-500 py-1.5 font-black text-slate-950 cursor-pointer">ارسال رسید مابه‌التفاوت</button>
+                </div>
+              `;
+            } else if (req.status === 'pending_admin_initial' || req.status === 'pending_admin_confirm' || req.status === 'pending_admin_final') {
+              editStatusBox = `<div class="mt-1 rounded-lg bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-bold text-sky-300">درخواست ویرایش تایم در انتظار بررسی مدیریت است.</div>`;
+            } else if (req.adminNote) {
+              editStatusBox = `<div class="mt-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold ${req.status === 'rejected' ? 'text-rose-300' : 'text-emerald-300'}">${req.adminNote}</div>`;
+            }
+          }
+
+          return `
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-black text-white">${b.consoleName}</div>
+                ${statusLabelsUser[b.status || 'pending']}
+              </div>
+              <div class="text-slate-400">تاریخ: ${b.dateStr} | ساعت ${b.startTime} تا ${endT} (${b.hours} ساعت، ${b.controllers} دسته)</div>
+              <div class="font-bold text-emerald-400">مبلغ رزرو: ${formatToman(b.paidCredit ?? b.finalTotal)}</div>
+              ${b.status !== 'rejected' ? `
+                <button type="button" onclick="openEditBookingModal('${b.id}')" class="mt-1 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-black text-amber-300 hover:bg-amber-500/25 cursor-pointer">
+                  درخواست ویرایش تایم رزرو
+                </button>
+              ` : ''}
+              ${editStatusBox}
+            </div>
+          `;
+        }).join('')
         : `<div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">هنوز رزروی در حساب شما ثبت نشده است.</div>`;
     } else {
+      lockedNotice.classList.remove('hidden');
       badge.classList.add('hidden');
       logoutBtn.classList.add('hidden');
       dashSection.classList.add('hidden');
@@ -1450,7 +2439,10 @@
           <p class="text-xs text-sky-300 font-bold">${c.playerMode || 'چندحالته'} — دسته‌های مجاز: ${allowed}</p>
           <p class="text-xs text-slate-400">${c.specs || 'مشخصات ثبت نشده'}</p>
           <p class="text-xs text-slate-300 leading-relaxed">بازی‌های نصب‌شده: ${(c.games || []).join('، ') || 'همه بازی‌ها'}</p>
-          <div class="pt-1 text-xs font-black text-emerald-400">${formatToman(c.hourlyRate)} / ساعت</div>
+          <div class="pt-1 flex flex-wrap gap-3 text-xs font-black">
+            <span class="text-amber-300">نیم‌ساعت: ${formatToman(c.halfHourlyRate ?? 100000)}</span>
+            <span class="text-emerald-400">یک‌ساعت: ${formatToman(c.hourlyRate)}</span>
+          </div>
         </div>
       `;
     }).join('');
@@ -1467,10 +2459,8 @@
 
     const cSelect = document.getElementById('bookingConsoleSelect');
     const prevConsole = cSelect.value;
-    cSelect.innerHTML = appState.consoles.map(c => `<option value="${c.id}">${c.name} (${formatToman(c.hourlyRate)}/ساعت)</option>`).join('');
-    if (prevConsole && appState.consoles.some(c => c.id === prevConsole)) {
-      cSelect.value = prevConsole;
-    }
+    cSelect.innerHTML = appState.consoles.map(c => `<option value="${c.id}">${c.name} (نیم‌ساعت ${formatToman(c.halfHourlyRate ?? 100000)} | ساعتی ${formatToman(c.hourlyRate)})</option>`).join('');
+    if (prevConsole && appState.consoles.some(c => c.id === prevConsole)) cSelect.value = prevConsole;
     onBookingConsoleChange();
 
     document.getElementById('bookingGamesChecklist').innerHTML = appState.games.map(g => {
@@ -1484,7 +2474,14 @@
     }).join('');
 
     if (isAdminAuthenticated) {
+      renderAdminReports();
+      renderAdminUsersList();
+      renderAdminBookings();
       renderAdminQrAndShare();
+
+      document.getElementById('lastBackupBadge').textContent = appState.settings.lastBackupAt
+        ? `آخرین بکاپ: ${appState.settings.lastBackupAt}`
+        : 'هنوز بکاپ گرفته نشده است';
 
       document.getElementById('setClubTitle').value = appState.settings.clubTitle;
       document.getElementById('setExtraControllerFee').value = appState.settings.extraControllerFee;
@@ -1510,7 +2507,7 @@
         <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-xs space-y-1.5">
           <div class="flex items-center justify-between font-black text-white">
             <span>${c.name}</span>
-            <span class="text-emerald-400">${formatToman(c.hourlyRate)}</span>
+            <span class="text-emerald-400">نیم‌ساعت: ${formatToman(c.halfHourlyRate ?? 100000)} | ساعتی: ${formatToman(c.hourlyRate)}</span>
           </div>
           <div class="text-slate-400">${c.playerMode} | دسته‌های فعال: ${(c.allowedControllers || [1]).join('، ')}</div>
           <div class="text-slate-400">بازی‌ها: ${(c.games || []).join('، ')}</div>
@@ -1547,25 +2544,11 @@
           </div>
         </div>
       `).join('');
-
-      document.getElementById('adminBookingsList').innerHTML = appState.bookings.length
-        ? appState.bookings.map(b => `
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-xs">
-            <div>
-              <span class="font-black text-white">${b.username}</span> (${b.userCode} - ${b.userPhone}) —
-              <span class="text-sky-300">${b.consoleName}</span>
-              ${b.packageTitle ? `<span class="text-amber-300"> [${b.packageTitle}]</span>` : ''}
-              (${b.controllers} دسته، ${b.hours} ساعت، ${b.dateStr} ${b.startTime})
-            </div>
-            <div class="font-black text-emerald-400">مبلغ نهایی: ${formatToman(b.finalTotal)}</div>
-          </div>
-        `).join('')
-        : `<div class="text-xs text-slate-400">هنوز رزروی ثبت نشده است.</div>`;
     }
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    initJalaliSelects();
+    initJalaliAndHourSelects();
     renderAll();
   });
 </script>
