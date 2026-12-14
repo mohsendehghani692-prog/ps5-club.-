@@ -787,7 +787,26 @@
     <div class="neon-card w-full max-w-md rounded-2xl p-6 space-y-4">
       <h3 class="text-lg font-black text-white">ورود به پیشخوان مدیریت</h3>
       <p class="text-xs text-slate-400">نام کاربری و رمز عبور مدیریت را وارد کنید.</p>
-      <form onsubmit="verifyAdminLogin(event)" class
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">نام کاربری</label>
+          <input id="adminUserInput" type="text" dir="ltr" autocomplete="off" required placeholder="نام کاربری مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-300">رمز عبور</label>
+          <input id="adminPassInput" type="password" dir="ltr" autocomplete="new-password" required placeholder="رمز عبور مدیر" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminGate()" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+            انصراف
+          </button>
+          <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2 text-xs font-black text-slate-950 hover:bg-amber-400 cursor-pointer">
+            ورود
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 <script>
   const STORAGE_KEY = 'PS5_CLUB_STATE_V6';
   const DEFAULT_WEBSITE_URL = 'https://mohsendehghani692-prog.github.io/ps5-club.-/';
